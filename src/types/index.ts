@@ -12,6 +12,7 @@ export type {
   ClipboardSlot,
   Library,
   EditOperation,
+  EditOperationType,
   EditHistoryEntry,
   MixerChannel,
   OutputAssignment,

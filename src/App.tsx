@@ -2,6 +2,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { Header } from '@/components/Header';
 import { Grid } from '@/components/Grid';
 import { Transport } from '@/components/Transport';
+import { Editor } from '@/components/Editor';
 import { Autolocator } from '@/components/Autolocator';
 import { Dl1500Panel } from '@/components/Dl1500Panel';
 import { ModeSelector } from '@/components/ModeSelector';
@@ -28,6 +29,7 @@ export default function App() {
         <main className="main">
           <Grid />
           <Transport />
+          <Editor />
         </main>
       </div>
       <footer className="status-bar">

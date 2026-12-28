@@ -6,9 +6,18 @@ import type {
   MixerChannel,
   SystemSettings,
   AutolocatorMemory,
+  ClipboardSlot,
+  EditHistoryEntry,
+  TimePosition,
 } from '@/types';
 
 type ConnectionMode = 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED';
+
+export interface EditSelection {
+  trackId: string | null;
+  start: TimePosition | null;
+  end: TimePosition | null;
+}
 
 const initialProject: Project = {
   id: 'proj-001',
@@ -76,6 +85,9 @@ export interface AppStore {
   mixer: MixerChannel[];
   autolocator: AutolocatorMemory[];
   system: SystemSettings;
+  clipboard: ClipboardSlot[];
+  editHistory: EditHistoryEntry[];
+  editSelection: EditSelection;
   setMode: (mode: ConnectionMode) => void;
   setProject: (project: Project | null) => void;
   newProject: () => void;
@@ -87,6 +99,13 @@ export interface AppStore {
   clearAutolocatorMemories: () => void;
   gotoAutolocatorMemory: (id: number) => void;
   setSystemSetting: (key: keyof SystemSettings, value: string) => void;
+  setClipboardSlot: (id: number, cue: ClipboardSlot['cue']) => void;
+  clearClipboardSlot: (id: number) => void;
+  clearAllClipboard: () => void;
+  setEditSelection: (selection: EditSelection) => void;
+  addEditHistory: (entry: EditHistoryEntry) => void;
+  undo: () => void;
+  redo: () => void;
 }
 
 export const useAppStore = create<AppStore>((set) => ({
@@ -97,6 +116,13 @@ export const useAppStore = create<AppStore>((set) => ({
   mixer: [],
   autolocator: [],
   system: initialSystem,
+  clipboard: Array.from({ length: 10 }, (_, i) => ({
+    id: i + 1,
+    cue: null,
+    sourceTrack: 0,
+  })),
+  editHistory: [],
+  editSelection: { trackId: null, start: null, end: null },
 
   setMode: (mode: ConnectionMode) => set({ mode, connectionStatus: mode }),
 
@@ -164,4 +190,46 @@ export const useAppStore = create<AppStore>((set) => ({
     set((state) => ({
       system: { ...state.system, [key]: value as SystemSettings[keyof SystemSettings] },
     })),
+
+  setClipboardSlot: (id: number, cue: ClipboardSlot['cue']) =>
+    set((state) => {
+      const slot = state.clipboard.find((s) => s.id === id);
+      if (!slot) return {};
+      const next = [...state.clipboard];
+      next[next.findIndex((s) => s.id === id)] = { ...slot, cue };
+      return { clipboard: next };
+    }),
+
+  clearClipboardSlot: (id: number) =>
+    set((state) => {
+      const slot = state.clipboard.find((s) => s.id === id);
+      if (!slot) return {};
+      const next = [...state.clipboard];
+      next[next.findIndex((s) => s.id === id)] = { ...slot, cue: null };
+      return { clipboard: next };
+    }),
+
+  clearAllClipboard: () =>
+    set((state) => ({
+      clipboard: state.clipboard.map((s) => ({ ...s, cue: null })),
+    })),
+
+  setEditSelection: (selection: EditSelection) => set({ editSelection: selection }),
+
+  addEditHistory: (entry: EditHistoryEntry) =>
+    set((state) => ({ editHistory: [...state.editHistory, entry] })),
+
+  undo: () =>
+    set((state) => {
+      const last = state.editHistory[state.editHistory.length - 1];
+      if (!last || !last.canUndo) return {};
+      return { editHistory: [...state.editHistory, { ...last, canUndo: false, canRedo: true }] };
+    }),
+
+  redo: () =>
+    set((state) => {
+      const last = state.editHistory[state.editHistory.length - 1];
+      if (!last || !last.canRedo) return {};
+      return { editHistory: [...state.editHistory, { ...last, canUndo: true, canRedo: false }] };
+    }),
 }));

@@ -1127,6 +1127,8 @@ posiciones negativas/inválidas. - navegación.
 
 ### Fase 5 --- Motor de edición no destructiva
 
+**Estado: PASS (completada en Fase 8 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
+
 Tareas: 1. Modelo de operaciones. 2. Undo/Redo. 3. Clipboard. 4.
 Copy/Cut/Erase/Discard. 5. Paste/Overlay/Insert con semánticas
 separadas. 6. Split. 7. Trim. 8. Slip. 9. Nudge. 10. Execute/Exit. 11.

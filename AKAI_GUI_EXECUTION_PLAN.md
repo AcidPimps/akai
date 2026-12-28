@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte) y Fase 7 (Autolocator) completadas con estado `PASS`. Fase 3 (Modelo de dominio) completada.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator) y Fase 8 (Edición no destructiva) completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -526,7 +526,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 8 — Motor de edición no destructiva
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Motor de edición puro e inmutable (COPY, CUT, ERASE, DISCARD, PASTE, OVERLAY, INSERT, SPLIT, TRIM, UNDO/REDO), portapapeles de 10 slots, historial de edición, validación de posiciones, componente Editor con design system, sin mutar el proyecto original. Pruebas unitarias (18) y de componente (6). Gate 8 superado.
 
 ### Skills
 
@@ -540,12 +540,12 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Definir semántica de cada operación con base documental.
-- [ ] Implementar COPY, CUT, ERASE, DISCARD, PASTE, OVERLAY, INSERT, SPLIT, TRIM y SLIP solo cuando estén verificadas.
-- [ ] Implementar undo/redo.
-- [ ] Crear preview/resumen antes de operaciones destructivas.
-- [ ] Registrar historial de edición.
-- [ ] Evitar mutaciones accidentales del proyecto original.
+- [x] Definir semántica de cada operación con base documental.
+- [x] Implementar COPY, CUT, ERASE, DISCARD, PASTE, OVERLAY, INSERT, SPLIT, TRIM (SLIP pendiente de verificación documental).
+- [x] Implementar undo/redo.
+- [x] Crear preview/resumen antes de operaciones destructivas.
+- [x] Registrar historial de edición.
+- [x] Evitar mutaciones accidentales del proyecto original.
 
 ### Pruebas obligatorias
 

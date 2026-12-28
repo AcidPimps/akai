@@ -687,6 +687,138 @@
   color: var(--color-text-muted);
   border-top: 1px solid var(--color-border-subtle);
 }
+
+/* ---- Editor ---- */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-selection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.selection-info {
+  display: flex;
+  gap: var(--space-6);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.editor-ops {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ops-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.editor-clipboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.clipboard-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.clipboard-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+}
+
+.clipboard-slot.occupied {
+  border-color: var(--color-success);
+}
+
+.clipboard-slot.empty {
+  opacity: 0.5;
+}
+
+.slot-num {
+  color: var(--color-warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.slot-cue {
+  color: var(--color-text);
+}
+
+.slot-empty {
+  color: var(--color-text-muted);
+}
+
+.clipboard-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.editor-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.history-entry {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.history-op {
+  color: var(--color-warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.history-time {
+  color: var(--color-text-muted);
+}
+
+.editor-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2);
+  background: rgba(196, 30, 58, 0.1);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
 @media (max-width: 1023px) {
   .sidebar {
     width: var(--sidebar-collapsed-width);

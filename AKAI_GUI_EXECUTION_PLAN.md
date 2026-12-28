@@ -16,7 +16,7 @@
 ## 1.1 Qué está hecho
 
 | ID | Trabajo | Estado | Evidencia / observación |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | DONE-01 | Alcance de hardware 1+1 fijado | **HECHO** | El proyecto se limita a un DD8 Plus y un DL1500. |
 | DONE-02 | Separación de GUI/simulador y futura conexión física establecida como principio | **HECHO** | El plan v1.0 y el código declaran modo simulador y ausencia de protocolo físico. |
 | DONE-03 | Plan funcional inicial y arquitectura objetivo redactados | **HECHO** | Documento maestro v1.0 incluido en el ZIP. |
@@ -28,7 +28,7 @@
 ## 1.2 Qué está pendiente
 
 | ID | Trabajo | Estado | Prioridad |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | TODO-01 | Corregir el error de inicialización `bottom_frame` | **PENDIENTE** | Crítica |
 | TODO-02 | Ejecutar el prototipo y comprobar su arranque real | **PENDIENTE** | Crítica |
 | TODO-03 | Decidir formalmente arquitectura definitiva: React/TypeScript frente a Tkinter | **PENDIENTE** | Crítica |
@@ -83,7 +83,7 @@ Los siguientes puntos son hechos observados en el material recibido:
 Los nombres siguientes son perfiles de trabajo que deben incluirse explícitamente en las instrucciones de cada tarea de Kilo. Si el entorno dispone de skills equivalentes, deben activarse; si no, se deben usar como roles/instrucciones del agente. No se debe afirmar que una skill está instalada si no se ha comprobado.
 
 | Skill / perfil | Cuándo interviene | Responsabilidad |
-|---|---|---|
+| --- | --- | --- |
 | **Akai Documentation Researcher** | Fases 0, 2 y cualquier función nueva | Contrastar manuales DD8 Plus y DL1500; anotar páginas, diferencias y límites. |
 | **Product Analyst** | Fases 0–3 y cambios de alcance | Convertir controles y comportamientos documentados en requisitos verificables. |
 | **Technical Writer** | Todas las fases | Mantener documentación, ADR, changelog, matriz y tutorial. |
@@ -163,9 +163,11 @@ No crear interfaces vacías por anticipado. Cada contrato debe tener al menos un
 **Estado: EN CURSO / PARCIAL.** La inspección inicial del ZIP se ha realizado; la auditoría ejecutable y el inventario completo siguen pendientes.
 
 ### Objetivo
+
 Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos se extraen del prototipo.
 
 ### Skills
+
 - Akai Documentation Researcher
 - Product Analyst
 - Migration Engineer
@@ -174,6 +176,7 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 - Technical Writer
 
 ### Tareas
+
 - [x] Inventariar los archivos principales del ZIP.
 - [x] Leer el plan maestro incluido.
 - [x] Identificar que `main.py` es una aplicación Tkinter monolítica.
@@ -190,6 +193,7 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 - [ ] Actualizar `docs/known-limitations.md` y `docs/release-notes.md`.
 
 ### Pruebas obligatorias
+
 - Compilación/sintaxis del código Python actual.
 - Arranque real de la aplicación en entorno gráfico.
 - Registro de excepciones y warnings.
@@ -197,6 +201,7 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 - Inspección de archivos y dependencias.
 
 ### Gate 0 — PASS solo si
+
 - El inventario de código está completo.
 - Los fallos reproducibles están documentados.
 - Se conoce qué elementos del prototipo se conservarán como referencia.
@@ -213,9 +218,11 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 **Estado: PENDIENTE.**
 
 ### Objetivo
+
 Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base limpia, reproducible y comprobable.
 
 ### Skills
+
 - Software Architect
 - Product Analyst
 - UX/UI Designer
@@ -228,6 +235,7 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 - Technical Writer
 
 ### Tareas
+
 - [ ] Presentar comparación documentada de React/TypeScript, Tkinter y opciones de empaquetado, considerando Linux Mint, Windows, Android, RAM y mantenimiento.
 - [ ] Obtener aprobación del usuario sobre la arquitectura.
 - [ ] Registrar ADR-001: stack y estrategia de plataformas.
@@ -244,6 +252,7 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 - [ ] Añadir CI para ejecutar checks en cada cambio.
 
 ### Pruebas obligatorias
+
 - Instalación limpia desde cero.
 - Lint y formatter check.
 - Typecheck (si TypeScript) o type check equivalente.
@@ -253,6 +262,7 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 - Verificar que no se requiere GPU ni servicios externos para ejecutar el esqueleto.
 
 ### Gate 1 — PASS solo si
+
 - ADR-001 está aprobado.
 - Un desarrollador puede clonar, instalar, probar y compilar siguiendo el README.
 - CI pasa.
@@ -266,9 +276,11 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 **Estado: PENDIENTE.**
 
 ### Objetivo
+
 Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 
 ### Skills
+
 - Akai Documentation Researcher
 - Product Analyst
 - Domain Modeler
@@ -276,6 +288,7 @@ Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 - QA Engineer
 
 ### Tareas
+
 - [ ] Verificar versión y contenido de los manuales completos.
 - [ ] Leer secciones relevantes completas, no inferir desde títulos o capturas.
 - [ ] Registrar manual, versión, página y cita/resumen breve por función.
@@ -289,12 +302,14 @@ Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 - [ ] Mantener deshabilitadas las funciones opcionales o no verificadas.
 
 ### Pruebas obligatorias
+
 - Validación de esquema CSV.
 - Comprobación de que toda función marcada `VERIFIED` tiene manual, versión y página.
 - Revisión cruzada por Akai Documentation Researcher y Product Analyst.
 - QA verifica que no se han mezclado capacidades de modelos diferentes.
 
 ### Gate 2 — PASS solo si
+
 - Cada función del alcance tiene estado de evidencia.
 - No queda ninguna función `VERIFIED` sin referencia.
 - Las funciones no verificadas aparecen claramente como tales.
@@ -307,9 +322,11 @@ Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 **Estado: PENDIENTE.**
 
 ### Objetivo
+
 Construir la base lógica independiente de la UI.
 
 ### Skills
+
 - Domain Modeler
 - Software Architect
 - Product Analyst
@@ -318,6 +335,7 @@ Construir la base lógica independiente de la UI.
 - Technical Writer
 
 ### Tareas
+
 - [ ] Definir entidades: Project, Disk, Track, VirtualTrack, TrackMapping, Cue, TimePosition, TimecodeFormat, Marker, LocatorMemory, ClipboardSlot, Library, EditOperation, EditHistoryEntry, MixerChannel, OutputAssignment, RecordingState, TransportState, SystemSettings, DeviceStatus, Macro y GroupPreset.
 - [ ] Definir campos, tipos, invariantes y relaciones.
 - [ ] Definir representación exacta de timecode en frames/ticks; evitar floats para posiciones.
@@ -328,6 +346,7 @@ Construir la base lógica independiente de la UI.
 - [ ] Registrar ADRs cuando haya decisiones con alternativas relevantes.
 
 ### Pruebas obligatorias
+
 - Tests unitarios de entidades y value objects.
 - Casos límite de timecode y conversiones.
 - Validación de invariantes.
@@ -335,6 +354,7 @@ Construir la base lógica independiente de la UI.
 - Tests de errores y entradas inválidas.
 
 ### Gate 3 — PASS solo si
+
 - Modelo documentado y tipado.
 - Reglas críticas cubiertas por tests.
 - Sin dependencias de UI.
@@ -347,9 +367,11 @@ Construir la base lógica independiente de la UI.
 **Estado: PENDIENTE.**
 
 ### Objetivo
+
 Crear la estructura visual, navegación y componentes comunes antes de construir pantallas complejas.
 
 ### Skills
+
 - UX/UI Designer
 - Frontend Engineer
 - Accessibility Reviewer
@@ -358,6 +380,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Definir tokens de color, tipografía, espaciado y tamaños.
 - [ ] Crear layout general, navegación y barra de estado.
 - [ ] Crear componentes de botones, soft keys, paneles, medidores, faders, campos numéricos y diálogos.
@@ -368,6 +391,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Documentar componentes y estados.
 
 ### Pruebas obligatorias
+
 - Tests de componentes y estados.
 - Pruebas de teclado, foco y contraste.
 - Pruebas responsive en tamaños definidos.
@@ -375,6 +399,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Lint, typecheck, build y regresión completa.
 
 ### Gate 4 — PASS solo si
+
 - Shell estable en los tamaños objetivo.
 - Componentes comunes reutilizables.
 - Estados simulados inequívocos.
@@ -387,6 +412,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - UX/UI Designer
 - Frontend Engineer
 - Domain Modeler
@@ -396,6 +422,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Regla temporal, zoom y scroll.
 - [ ] Pistas físicas y pistas virtuales según matriz verificada.
 - [ ] Cues/bloques, nombres, selección y estados.
@@ -406,6 +433,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Persistencia del estado de vista.
 
 ### Pruebas obligatorias
+
 - Tests de selección, zoom, scroll y posicionamiento.
 - Casos de cues en límites y solapamientos.
 - Tests de mapeo de pistas.
@@ -413,6 +441,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Medición de rendimiento con proyectos de prueba.
 
 ### Gate 5 — PASS solo si
+
 - GRID permite navegar el proyecto simulado.
 - No hay posiciones incoherentes.
 - La UI sigue fluida con fixtures acordados.
@@ -425,6 +454,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Domain Modeler
 - Frontend Engineer
 - Performance Engineer
@@ -433,6 +463,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Debugging Engineer
 
 ### Tareas
+
 - [ ] Play, Stop, Record-arm simulado, Rewind y Fast Forward.
 - [ ] Posición actual y formatos de timecode documentados.
 - [ ] Jog/Shuttle simulado.
@@ -441,6 +472,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Mantener visible el estado SIMULATOR.
 
 ### Pruebas obligatorias
+
 - Tests de transición de estado.
 - Tests de límites y rollover de timecode.
 - Tests deterministas con reloj falso.
@@ -448,6 +480,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Pruebas de rendimiento del jog.
 
 ### Gate 6 — PASS solo si
+
 - Todas las acciones simuladas producen cambios coherentes.
 - El simulador no genera ninguna comunicación física.
 - Tests de estado/timecode pasan.
@@ -459,6 +492,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Domain Modeler
 - Frontend Engineer
 - Product Analyst
@@ -467,6 +501,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Memorias de locator y rangos según manual verificado.
 - [ ] IN, OUT, MARK y funciones relacionadas solo si aplican.
 - [ ] GOTO, STORE, CLEAR, CYCLE y pre-roll solo según documentación.
@@ -474,6 +509,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Validación de posiciones.
 
 ### Pruebas obligatorias
+
 - Tests de guardar/recuperar/borrar.
 - Posiciones inválidas y límites.
 - Ciclos y rangos.
@@ -481,6 +517,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Pruebas E2E del flujo locator.
 
 ### Gate 7 — PASS solo si
+
 - Las memorias y marcadores son reproducibles.
 - No hay comandos o nombres atribuidos sin referencia.
 - Todas las reglas de posición están cubiertas.
@@ -492,6 +529,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Domain Modeler
 - Software Architect
 - Frontend Engineer
@@ -501,6 +539,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Refactoring Engineer
 
 ### Tareas
+
 - [ ] Definir semántica de cada operación con base documental.
 - [ ] Implementar COPY, CUT, ERASE, DISCARD, PASTE, OVERLAY, INSERT, SPLIT, TRIM y SLIP solo cuando estén verificadas.
 - [ ] Implementar undo/redo.
@@ -509,6 +548,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Evitar mutaciones accidentales del proyecto original.
 
 ### Pruebas obligatorias
+
 - Paste no equivale a Insert.
 - Overlay conserva huecos no cubiertos.
 - Undo restaura estado anterior.
@@ -519,6 +559,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Regresión completa.
 
 ### Gate 8 — PASS solo si
+
 - Cada operación tiene semántica documentada y tests.
 - Las operaciones destructivas son seguras y reversibles cuando corresponda.
 - No se pierde información de forma silenciosa.
@@ -530,6 +571,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Product Analyst
 - Domain Modeler
 - UX/UI Designer
@@ -539,6 +581,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Clipboards y slots.
 - [ ] Libraries y clips.
 - [ ] Groups y presets.
@@ -547,6 +590,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Ayuda contextual.
 
 ### Pruebas obligatorias
+
 - Guardar, recuperar y borrar elementos.
 - Persistencia tras reinicio.
 - Duplicados y nombres.
@@ -554,6 +598,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Tests de regresión.
 
 ### Gate 9 — PASS solo si
+
 - Los elementos persisten y se recuperan.
 - No hay acciones ocultas o no documentadas.
 - Los flujos principales están cubiertos.
@@ -565,6 +610,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Akai Documentation Researcher
 - Product Analyst
 - UX/UI Designer
@@ -575,6 +621,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Test Automation Engineer
 
 ### Tareas
+
 - [ ] Canales y controles solo según disponibilidad verificada.
 - [ ] Fader, pan, asignaciones y mute/solo según matriz.
 - [ ] Medidores simulados claramente identificados.
@@ -583,6 +630,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Revisar si el alcance necesita backend de audio; no incorporarlo por anticipado.
 
 ### Pruebas obligatorias
+
 - Rangos de fader/pan.
 - Asignaciones válidas e inválidas.
 - Medidores deterministas.
@@ -591,6 +639,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Regresión completa.
 
 ### Gate 10 — PASS solo si
+
 - Los controles simulados son coherentes y distinguibles de hardware.
 - No se representa señal real inexistente.
 - No hay funciones opcionales activas sin evidencia.
@@ -602,6 +651,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Software Architect
 - Domain Modeler
 - Python Backend Engineer (solo si se aprueba backend)
@@ -611,6 +661,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Crear/abrir/guardar/cerrar proyectos.
 - [ ] Formato de proyecto versionado.
 - [ ] Persistencia y recuperación tras cierre inesperado.
@@ -621,6 +672,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Import/export limitado a formatos realmente implementados y documentados.
 
 ### Pruebas obligatorias
+
 - Round-trip de proyectos.
 - Archivos corruptos o incompletos.
 - Versiones anteriores y migración.
@@ -630,6 +682,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Auditoría de seguridad.
 
 ### Gate 11 — PASS solo si
+
 - Guardado y carga son fiables.
 - Los datos sobreviven a reinicios.
 - Los errores no corrompen silenciosamente los proyectos.
@@ -642,6 +695,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Akai Documentation Researcher
 - Product Analyst
 - UX/UI Designer
@@ -651,6 +705,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] System Settings y preferencias.
 - [ ] Track Mapping si está documentado para DD8 Plus.
 - [ ] Estados visuales de clock/timecode/sync sin conexión física.
@@ -659,6 +714,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Diagnóstico y mensajes de error simulados.
 
 ### Pruebas obligatorias
+
 - Persistencia de configuración.
 - Estados válidos, inválidos y desconectados.
 - Opciones no disponibles correctamente deshabilitadas.
@@ -666,6 +722,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Regresión completa.
 
 ### Gate 12 — PASS solo si
+
 - Las pantallas visuales no afirman conexión real.
 - Las opciones están trazadas a documentación.
 - La configuración se conserva y valida correctamente.
@@ -677,6 +734,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE.**
 
 ### Skills
+
 - Software Architect
 - UX/UI Designer
 - Accessibility Reviewer
@@ -690,6 +748,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Release Engineer
 
 ### Tareas
+
 - [ ] Recorrer flujos completos desde proyecto nuevo hasta edición/guardado.
 - [ ] Revisar coherencia de estados entre pantallas.
 - [ ] E2E en escenarios principales.
@@ -702,6 +761,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Preparar release candidate.
 
 ### Pruebas obligatorias
+
 - Suite completa.
 - Lint, format, typecheck y build.
 - E2E.
@@ -712,6 +772,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Revisión de diff y changelog.
 
 ### Gate 13 — PASS solo si
+
 - Todos los checks están verdes.
 - No quedan bugs críticos/altos abiertos.
 - La aplicación funciona sin hardware.
@@ -725,6 +786,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: PENDIENTE; posterior al release candidate.**
 
 ### Skills
+
 - Release Engineer
 - Frontend Engineer
 - Security Reviewer
@@ -733,6 +795,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Technical Writer
 
 ### Tareas
+
 - [ ] Evaluar PWA instalada.
 - [ ] Evaluar Tauri para Linux Mint y Windows.
 - [ ] Evaluar Android PWA/Capacitor.
@@ -741,6 +804,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - [ ] Documentar instalación y desinstalación.
 
 ### Pruebas obligatorias
+
 - Build limpio por plataforma disponible.
 - Instalación y arranque.
 - Persistencia.
@@ -749,6 +813,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 - Verificación de dependencias y permisos.
 
 ### Gate 14 — PASS solo si
+
 - Los paquetes son reproducibles.
 - Las plataformas probadas quedan documentadas.
 - No se promete soporte en plataformas no probadas.
@@ -760,6 +825,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 **Estado: FUERA DEL ALCANCE ACTUAL. No iniciar como continuación automática.**
 
 Requerirá nuevo plan y aprobación específica:
+
 - Investigación documental de protocolos.
 - Identificación exacta de puertos, cableado y topología.
 - Especificación de mensajes y estados.
@@ -854,6 +920,7 @@ NEXT TASK:
 ## 6.3 Regla de autonomía
 
 Kilo puede continuar automáticamente con tareas pequeñas dentro de una fase si los criterios están claros. No puede:
+
 - saltar de fase sin `PASS`;
 - decidir por su cuenta la arquitectura pendiente;
 - inventar compatibilidad;
@@ -870,6 +937,7 @@ Kilo puede continuar automáticamente con tareas pequeñas dentro de una fase si
 La selección final depende del ADR de arquitectura.
 
 ## Si se aprueba React + TypeScript
+
 - ESLint
 - Prettier
 - TypeScript `tsc --noEmit` con `strict`
@@ -880,6 +948,7 @@ La selección final depende del ADR de arquitectura.
 - CI mediante GitHub Actions o alternativa equivalente
 
 ## Si se aprueba Python/Tkinter
+
 - Pytest
 - pytest-cov
 - Ruff (lint y format)
@@ -889,6 +958,7 @@ La selección final depende del ADR de arquitectura.
 - Pruebas de UI automatizables en el entorno elegido
 
 ## Reglas comunes
+
 - Git y commits pequeños.
 - Conventional Commits recomendado.
 - ADR para decisiones relevantes.
@@ -903,6 +973,7 @@ La selección final depende del ADR de arquitectura.
 Este inventario se conserva como lista de análisis, **no como confirmación de que todas las funciones sean compatibles con el DD8 Plus**. La matriz de Fase 2 decide el alcance real.
 
 ## 8.1 GRID
+
 - Regla temporal y posición actual.
 - Marcadores IN/SYNC/OUT/MARK cuando correspondan.
 - Pistas físicas y virtuales según documentación.
@@ -915,6 +986,7 @@ Este inventario se conserva como lista de análisis, **no como confirmación de 
 - Estado del proyecto, almacenamiento y soft keys.
 
 ## 8.2 Panel virtual DL1500
+
 - Selección de pistas y grupos.
 - HELP y NAME.
 - LCD contextual y F1–F6.
@@ -925,39 +997,46 @@ Este inventario se conserva como lista de análisis, **no como confirmación de 
 - Fader, pan y controles de salida según matriz.
 
 ## 8.3 Transporte y reproducción
+
 - Play, Stop, Record, Rewind, Fast Forward.
 - Jog/Shuttle.
 - Estados de reproducción y grabación.
 - Modos y funciones dependientes de documentación.
 
 ## 8.4 Autolocator
+
 - Memorias de posición.
 - IN/OUT/MARK.
 - GOTO/STORE/CLEAR/CYCLE/PRE-ROLL solo cuando se verifique su aplicabilidad.
 
 ## 8.5 Edición
+
 - COPY, CUT, ERASE, DISCARD, PASTE, OVERLAY, INSERT, SPLIT, TRIM, SLIP.
 - Undo/Redo.
 - Clipboards.
 - Preview y confirmación de acciones destructivas.
 
 ## 8.6 Libraries, grupos y macros
+
 - Almacenamiento/recuperación de clips.
 - Grupos y presets.
 - Macros simuladas y configurables.
 
 ## 8.7 Mixer y grabación
+
 - Canales, faders, pan, mute/solo y salidas según documentación.
 - Medidores simulados.
 - Grabación simulada, estados de armado y monitorización visual.
 
 ## 8.8 Proyectos, discos e intercambio
+
 - Nuevo/abrir/guardar/cerrar.
 - Directorios y medios virtuales.
 - Espacio libre simulado.
 - Importación/exportación únicamente de formatos implementados y verificados.
 
 ## 8.9 Sistema, sync y máquinas externas
+
 - Configuración.
 - Track mapping.
 - Estado visual de clock/timecode.
@@ -988,6 +1067,7 @@ Este inventario se conserva como lista de análisis, **no como confirmación de 
 # 10. Criterios finales de aceptación
 
 La GUI se considera terminada cuando:
+
 - el alcance funcional está documentado y trazado;
 - todas las funciones aplicables al 1+1 están representadas;
 - las funciones no verificadas/optionales se identifican como tales;
@@ -1007,4 +1087,3 @@ La GUI se considera terminada cuando:
 # 11. Referencia al plan original
 
 El documento v1.0 `AKAI_GUI_DEVELOPMENT_PLAN.md` se conserva como referencia histórica del inventario y de la intención inicial. Este documento v2.0 es la guía operativa vigente y prevalece cuando haya diferencias de estado, orden de trabajo o procedimiento.
-

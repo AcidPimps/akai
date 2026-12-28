@@ -289,17 +289,17 @@ Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 
 ### Tareas
 
-- [ ] Verificar versión y contenido de los manuales completos.
-- [ ] Leer secciones relevantes completas, no inferir desde títulos o capturas.
-- [ ] Registrar manual, versión, página y cita/resumen breve por función.
-- [ ] Distinguir función DD8 Plus, función DL1500, función común, opción y sistema externo.
-- [ ] Corregir filas actuales que afirman compatibilidad sin evidencia.
-- [ ] Expandir `docs/functional-matrix.csv` con trazabilidad por control, pantalla y acción.
-- [ ] Añadir `evidence_status`: `VERIFIED`, `PARTIAL`, `UNVERIFIED`, `NOT_APPLICABLE`.
-- [ ] Añadir `implementation_status`: `NOT_STARTED`, `DESIGNED`, `SIMULATED`, `TESTED`.
-- [ ] Crear lista de preguntas documentales abiertas.
-- [ ] Actualizar mapa de pantallas según funciones verificadas.
-- [ ] Mantener deshabilitadas las funciones opcionales o no verificadas.
+- [x] Verificar versión y contenido de los manuales completos.
+- [x] Leer secciones relevantes completas, no inferir desde títulos o capturas.
+- [x] Registrar manual, versión, página y cita/resumen breve por función.
+- [x] Distinguir función DD8 Plus, función DL1500, función común, opción y sistema externo.
+- [x] Corregir filas actuales que afirman compatibilidad sin evidencia.
+- [x] Expandir `docs/functional-matrix.csv` con trazabilidad por control, pantalla y acción.
+- [x] Añadir `evidence_status`: `VERIFIED`, `PARTIAL`, `UNVERIFIED`, `NOT_APPLICABLE`.
+- [x] Añadir `implementation_status`: `NOT_STARTED`, `DESIGNED`, `SIMULATED`, `TESTED`.
+- [x] Crear lista de preguntas documentales abiertas.
+- [x] Actualizar mapa de pantallas según funciones verificadas.
+- [x] Mantener deshabilitadas las funciones opcionales o no verificadas.
 
 ### Pruebas obligatorias
 

@@ -1,72 +1,76 @@
-export type ConnectionMode = 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED';
+export type { ConnectionMode } from './domain';
 
-export interface AppState {
-  mode: ConnectionMode;
-  project: Project | null;
-  connectionStatus: ConnectionMode;
-}
+export type {
+  Project,
+  Track,
+  VirtualTrack,
+  TrackMapping,
+  Cue,
+  Marker,
+  LocatorMemory,
+  AutolocatorMemory,
+  ClipboardSlot,
+  Library,
+  EditOperation,
+  EditHistoryEntry,
+  MixerChannel,
+  OutputAssignment,
+  RecordingState,
+  TransportState,
+  SystemSettings,
+  DeviceStatus,
+  Macro,
+  GroupPreset,
+  DiskFormat,
+  OutputType,
+  RecordMode,
+  PunchMode,
+  InputSource,
+  TransportMode,
+  DigitalSync,
+  RecordMonitorMode,
+  JogResolution,
+  MeterMode,
+  MacroCommandType,
+} from './domain';
 
-export interface Project {
-  id: string;
-  name: string;
-  tracks: Track[];
-  createdAt: string;
-  updatedAt: string;
-}
+export type {
+  TimePosition,
+  TimecodeFormatConfig,
+  createTimePosition,
+  createTimePositionFromTotalFrames,
+  getFramesPerSecond,
+  addTimePositions,
+  subtractTimePositions,
+  compareTimePositions,
+  formatTimePosition,
+  parseTimePosition,
+  DEFAULT_TIMECODE_CONFIG,
+} from './timecode';
 
-export interface Track {
-  id: string;
-  number: number;
-  name: string;
-  muted: boolean;
-  armed: boolean;
-  level: number;
-  pan: number;
-  cues: Cue[];
-}
+export type {
+  DomainError,
+  InvalidTimecodeError,
+  InvalidTrackNumberError,
+  InvalidLocatorMemoryError,
+  InvalidClipboardSlotError,
+  CueOverlapError,
+  InvalidProjectNameError,
+  DiskWriteProtectedError,
+  OutOfDiskSpaceError,
+  InvalidSerializationError,
+  UnsupportedVersionError,
+  DomainErrorType,
+  isDomainError,
+  getErrorCode,
+} from './errors';
 
-export interface Cue {
-  id: string;
-  name: string;
-  start: number; // frames
-  end: number; // frames
-  trackId: string;
-}
-
-export interface TimePosition {
-  hours: number;
-  minutes: number;
-  seconds: number;
-  frames: number;
-  totalFrames: number;
-}
-
-export interface AutolocatorMemory {
-  id: number; // 00-99
-  timecode: string;
-  name?: string;
-}
-
-export interface TransportState {
-  playing: boolean;
-  recording: boolean;
-  recordArmed: boolean;
-  position: TimePosition;
-  speed: number; // 1.0 = normal
-}
-
-export interface MixerChannel {
-  id: string;
-  name: string;
-  fader: number; // 0-100
-  pan: number; // -100 to 100
-  mute: boolean;
-  solo: boolean;
-  output: 'A' | 'B' | 'AB';
-}
-
-export interface SystemSettings {
-  diskFormat: 'DD8 Plus' | 'DL1500' | 'DR16';
-  scsiId: string;
-  meterSource: 'PROGRAM' | 'INPUT' | 'MIX A' | 'MIX B';
-}
+export type {
+  SerializedProject,
+  PROJECT_FORMAT_VERSION,
+  validateSerializedProject,
+  serializeProject,
+  deserializeProject,
+  createEmptySerializedProject,
+  validateTimePosition,
+} from './serialization';

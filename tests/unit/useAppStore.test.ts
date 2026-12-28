@@ -25,11 +25,11 @@ describe('useAppStore', () => {
 
   it('debe actualizar el transporte', () => {
     const { updateTransport } = useAppStore.getState();
-    updateTransport({ playing: true, speed: 2.0 });
-    expect(useAppStore.getState().transport.playing).toBe(true);
+    updateTransport({ mode: 'PLAYING', speed: 2.0 });
+    expect(useAppStore.getState().transport.mode).toBe('PLAYING');
     expect(useAppStore.getState().transport.speed).toBe(2.0);
     // Restaurar
-    updateTransport({ playing: false, speed: 1.0 });
+    updateTransport({ mode: 'STOPPED', speed: 1.0 });
   });
 
   it('debe añadir una pista al proyecto', () => {
@@ -51,8 +51,12 @@ describe('useAppStore', () => {
 
   it('debe añadir una memoria de autolocator', () => {
     const { addAutolocatorMemory } = useAppStore.getState();
-    addAutolocatorMemory({ id: 1, timecode: '00:01:00:00', name: 'Memoria 1' });
+    addAutolocatorMemory({
+      id: 1,
+      timecode: { hours: 0, minutes: 1, seconds: 0, frames: 0, subFrames: 0, totalFrames: 25 },
+      name: 'Memoria 1',
+    });
     expect(useAppStore.getState().autolocator).toHaveLength(1);
-    expect(useAppStore.getState().autolocator[0].timecode).toBe('00:01:00:00');
+    expect(useAppStore.getState().autolocator[0].timecode.totalFrames).toBe(25);
   });
 });

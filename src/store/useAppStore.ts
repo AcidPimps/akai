@@ -15,6 +15,7 @@ import type {
   Macro,
   MacroCommand,
   RecordingState,
+  SerializedProject,
 } from '@/types';
 
 type ConnectionMode = 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED';
@@ -100,9 +101,16 @@ export interface AppStore {
   macros: Macro[];
   recording: RecordingState;
   meterLevels: Record<string, number>;
+  projectPath: string | null;
+  isDirty: boolean;
   setMode: (mode: ConnectionMode) => void;
   setProject: (project: Project | null) => void;
   newProject: () => void;
+  openProject: (serialized: SerializedProject) => void;
+  saveProject: () => SerializedProject | null;
+  closeProject: () => void;
+  setProjectName: (name: string) => void;
+  markSaved: () => void;
   updateTransport: (partial: Partial<TransportState>) => void;
   addTrack: (track: Track) => void;
   setMixerChannel: (channel: MixerChannel) => void;
@@ -169,6 +177,8 @@ export const useAppStore = create<AppStore>((set) => ({
     inputSource: 'ANALOG',
   },
   meterLevels: {},
+  projectPath: null,
+  isDirty: false,
 
   setMode: (mode: ConnectionMode) => set({ mode, connectionStatus: mode }),
 
@@ -182,6 +192,8 @@ export const useAppStore = create<AppStore>((set) => ({
         updatedAt: new Date().toISOString(),
       },
       transport: initialTransport,
+      projectPath: null,
+      isDirty: true,
     }),
 
   updateTransport: (partial: Partial<TransportState>) =>
@@ -198,6 +210,7 @@ export const useAppStore = create<AppStore>((set) => ({
             updatedAt: new Date().toISOString(),
           }
         : null,
+      isDirty: true,
     })),
 
   setMixerChannel: (channel: MixerChannel) =>
@@ -206,9 +219,9 @@ export const useAppStore = create<AppStore>((set) => ({
       if (existing >= 0) {
         const next = [...state.mixer];
         next[existing] = channel;
-        return { mixer: next };
+        return { mixer: next, isDirty: true };
       }
-      return { mixer: [...state.mixer, channel] };
+      return { mixer: [...state.mixer, channel], isDirty: true };
     }),
 
   addAutolocatorMemory: (memory: AutolocatorMemory) =>
@@ -449,4 +462,101 @@ export const useAppStore = create<AppStore>((set) => ({
     set((state) => ({
       meterLevels: { ...state.meterLevels, [trackId]: Math.max(0, Math.min(100, level)) },
     })),
+
+  openProject: (serialized: SerializedProject) =>
+    set((state) => {
+      const project: Project = {
+        ...serialized.project,
+        updatedAt: new Date().toISOString(),
+      };
+      const mixer: MixerChannel[] = project.tracks.map((t) => ({
+        id: `mix-${t.id}`,
+        trackId: t.id,
+        fader: t.level,
+        pan: t.pan,
+        mute: t.muted,
+        solo: false,
+        output: { type: 'A' },
+      }));
+      const autolocator: AutolocatorMemory[] = serialized.locatorMemories.map((m) => ({
+        id: m.id,
+        timecode: m.timecode,
+      }));
+      const clipboard: ClipboardSlot[] = serialized.clipboardSlots.map((s) => ({
+        id: s.id,
+        cue: s.cue,
+        sourceTrack: s.sourceTrack,
+      }));
+      return {
+        project,
+        mixer,
+        autolocator,
+        clipboard,
+        projectPath: null,
+        isDirty: false,
+        recording: {
+          ...state.recording,
+          isRecording: false,
+          isArmed: false,
+          armedTracks: [],
+        },
+        meterLevels: {},
+      };
+    }),
+
+  saveProject: () => {
+    const state = useAppStore.getState();
+    if (!state.project) return null;
+    const serialized: SerializedProject = {
+      version: '1.0.0',
+      project: state.project,
+      systemSettings: state.system,
+      locatorMemories: state.autolocator.map((m) => ({
+        id: m.id,
+        timecode: m.timecode,
+      })),
+      clipboardSlots: state.clipboard.map((s) => ({
+        id: s.id,
+        cue: s.cue,
+        sourceTrack: s.sourceTrack,
+      })),
+      editHistory: state.editHistory,
+    };
+    set({ isDirty: false, projectPath: state.projectPath ?? 'project.json' });
+    return serialized;
+  },
+
+  closeProject: () =>
+    set(() => ({
+      project: null,
+      mixer: [],
+      autolocator: [],
+      clipboard: Array.from({ length: 10 }, (_, i) => ({
+        id: i + 1,
+        cue: null,
+        sourceTrack: 0,
+      })),
+      projectPath: null,
+      isDirty: false,
+      recording: {
+        isRecording: false,
+        isArmed: false,
+        armedTracks: [],
+        recordMode: 'NORMAL',
+        punchMode: 'NORMAL',
+        inputSource: 'ANALOG',
+      },
+      meterLevels: {},
+    })),
+
+  setProjectName: (name: string) =>
+    set((state) => {
+      if (!state.project) return {};
+      return {
+        project: { ...state.project, name, updatedAt: new Date().toISOString() },
+        isDirty: true,
+      };
+    }),
+
+  markSaved: () => set({ isDirty: false }),
 }));

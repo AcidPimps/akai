@@ -8,6 +8,7 @@ import { Library } from '@/components/Library';
 import { Groups } from '@/components/Groups';
 import { Macros } from '@/components/Macros';
 import { Mixer } from '@/components/Mixer';
+import { ProjectManager } from '@/components/ProjectManager';
 import { Dl1500Panel } from '@/components/Dl1500Panel';
 import { ModeSelector } from '@/components/ModeSelector';
 import { Badge } from '@/components/ui';
@@ -27,6 +28,7 @@ export default function App() {
       <div className="app-body">
         <aside className="sidebar">
           <ModeSelector currentMode={mode} onSetMode={setMode} />
+          <ProjectManager />
           <Autolocator />
           <Library />
           <Groups />

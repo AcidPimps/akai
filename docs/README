@@ -1,0 +1,17 @@
+# Akai Control — Documentation Index
+
+This directory contains the project documentation for the Akai DD8 Plus + DL1500
+graphical control interface.
+
+## Files
+
+- [`decisions/`](decisions/) — Architecture Decision Records (ADRs).
+- [`functional-matrix.md`](functional-matrix.md) — Functional matrix of DD8 Plus / DL1500 features.
+- [`screen-map.md`](screen-map.md) — Screen and navigation map.
+- [`data-model.md`](data-model.md) — Domain data model.
+- [`test-plan.md`](test-plan.md) — Test plan and quality gates.
+- [`release-notes.md`](release-notes.md) — Release notes.
+- [`known-limitations.md`](known-limitations.md) — Known limitations.
+- [`tutorial.md`](tutorial.md) — Getting started tutorial.
+
+See [`AKAI_GUI_DEVELOPMENT_PLAN.md`](../AKAI_GUI_DEVELOPMENT_PLAN.md) for the master plan.

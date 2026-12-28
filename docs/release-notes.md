@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-- Fase 9: Libraries, grupos y macros implementadas (crear/eliminar/activar bibliotecas, añadir/eliminar clips, insertar desde library, grupos store/recall, macros crear/eliminar/ejecutar)
-- Store: resetLibraryGroupsMacros para aislamiento de tests, contadores de ID únicos (evita duplicados por Date.now())
-- Library.tsx: re-derivar activeLib desde libraries para evitar stale reference en selector Zustand
-- Tests: 10 unitarios + 15 de componente para libraries/grupos/macros
-- Todos los checks: typecheck, lint, format, test (84/84), build PASS
+- Fase 10: Mezclador, medidores y grabación simulada (channel strips con fader/pan/mute/solo/armado, asignación salida A/B/AB, RecordingState, meterLevels simulados)
+- Store: RecordingState (isRecording, isArmed, armedTracks, recordMode, punchMode, inputSource), meterLevels, acciones setRecordingState/armTrack/disarmTrack/setMeterLevel
+- Componente Mixer integrado en App.tsx con estilos CSS
+- Corrección: armedTracks de number[] a string[] en RecordingState
+- Tests: 12 unitarios + 8 de componente para mixer/grabación
+- Todos los checks: typecheck, lint, format, test (104/104), build PASS
 
 ## Prototipo actual (`akai-gui/main.py`) — Estado de auditoría (Fase 0)
 
@@ -44,5 +45,6 @@
 - Fase 7: Autolocator (memorias 00-99, STORE/GOTO/CLEAR, marcadores IN/OUT/MARK)
 - Fase 8: Edición no destructiva (COPY/CUT/ERASE/PASTE/OVERLAY/INSERT/SPLIT/TRIM, undo/redo, clipboard 10 slots)
 - Fase 9: Libraries, grupos y macros (CRUD completo, reset para tests, IDs únicos, Library stale-reference fix)
+- Fase 10: Mezclador, medidores y grabación simulada (channel strips, RecordingState, meterLevels, armado/disarmado de pistas)
 
 ### v0.1.0 — 28-12-2026

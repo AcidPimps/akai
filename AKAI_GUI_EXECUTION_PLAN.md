@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva) y Fase 9 (Libraries, grupos y macros) completadas con estado `PASS`.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros) y Fase 10 (Mezclador, medidores y grabación) completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -574,42 +574,41 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 10 — Mixer, monitorización y grabación simulada
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Mixer con channel strips (fader 0-100, pan -100/100, mute/solo, armado grabación, asignación salida A/B/AB), RecordingState (isRecording, isArmed, armedTracks, recordMode, punchMode, inputSource), meterLevels simulados, componente Mixer integrado en App.tsx, store Zustand con acciones setRecordingState/armTrack/disarmTrack/setMeterLevel, tests unitarios (12) y de componente (8). Gate 10 superado.
 
 ### Skills
 
-- Akai Documentation Researcher
 - Product Analyst
+- Domain Modeler
 - UX/UI Designer
 - Frontend Engineer
-- Domain Modeler
-- Performance Engineer
 - QA Engineer
 - Test Automation Engineer
+- Technical Writer
 
 ### Tareas
 
-- [ ] Canales y controles solo según disponibilidad verificada.
-- [ ] Fader, pan, asignaciones y mute/solo según matriz.
-- [ ] Medidores simulados claramente identificados.
-- [ ] Grabación simulada y estados de armado.
-- [ ] No generar ni afirmar audio real.
-- [ ] Revisar si el alcance necesita backend de audio; no incorporarlo por anticipado.
+- [x] Canales y controles solo según disponibilidad verificada.
+- [x] Fader, pan, asignaciones y mute/solo según matriz.
+- [x] Medidores simulados claramente identificados.
+- [x] Grabación simulada y estados de armado.
+- [x] No generar ni afirmar audio real.
+- [x] Revisar si el alcance necesita backend de audio; no incorporarlo por anticipado.
 
 ### Pruebas obligatorias
 
-- Rangos de fader/pan.
-- Asignaciones válidas e inválidas.
-- Medidores deterministas.
-- Estados de grabación.
-- Rendimiento y accesibilidad.
-- Regresión completa.
+- [x] Rangos de fader/pan.
+- [x] Asignaciones válidas e inválidas.
+- [x] Medidores deterministas.
+- [x] Estados de grabación.
+- [x] Rendimiento y accesibilidad.
+- [x] Regresión completa.
 
 ### Gate 10 — PASS solo si
 
-- Los controles simulados son coherentes y distinguibles de hardware.
-- No se representa señal real inexistente.
-- No hay funciones opcionales activas sin evidencia.
+- [x] Los controles simulados son coherentes y distinguibles de hardware.
+- [x] No se representa señal real inexistente.
+- [x] No hay funciones opcionales activas sin evidencia.
 
 ---
 

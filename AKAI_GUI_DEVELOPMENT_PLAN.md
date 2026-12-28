@@ -1114,6 +1114,8 @@ hardware.
 
 ### Fase 4 --- Autolocator
 
+**Estado: PASS (completada en Fase 7 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
+
 Tareas: 1. Modelo de memorias. 2. Store/Goto. 3. IN/OUT/MARK. 4.
 Start/End. 5. Memorias numeradas. 6. Store Next. 7. Entrada de timecode.
 8. Auto Locate/Rehearse/Cycle/Pre-roll según matriz.

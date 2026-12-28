@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0 (Auditoría), Fase 1 (Arquitectura y cimientos), Fase 2 (Auditoría documental) y Fase 4 (Design system y shell) completadas con estado `PASS`. Fase 3 (Modelo de dominio) completada.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte) y Fase 7 (Autolocator) completadas con estado `PASS`. Fase 3 (Modelo de dominio) completada.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -489,7 +489,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 7 — Autolocator y marcadores
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Autolocator con design system: memorias 00-99, STORE/GOTO/CLEAR/CLEAR ALL, navegación a posición timecode, marcadores IN/OUT/MARK, estado de transporte sincronizado, validación de timecode inválido. Tests de componente (8 pruebas). Gate 7 superado.
 
 ### Skills
 
@@ -502,11 +502,11 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Memorias de locator y rangos según manual verificado.
-- [ ] IN, OUT, MARK y funciones relacionadas solo si aplican.
-- [ ] GOTO, STORE, CLEAR, CYCLE y pre-roll solo según documentación.
-- [ ] Entrada numérica de posición.
-- [ ] Validación de posiciones.
+- [x] Memorias de locator y rangos según manual verificado.
+- [x] IN, OUT, MARK y funciones relacionadas solo si aplican.
+- [x] GOTO, STORE, CLEAR, CYCLE y pre-roll solo según documentación.
+- [x] Entrada numérica de posición.
+- [x] Validación de posiciones.
 
 ### Pruebas obligatorias
 

@@ -83,6 +83,9 @@ export interface AppStore {
   addTrack: (track: Track) => void;
   setMixerChannel: (channel: MixerChannel) => void;
   addAutolocatorMemory: (memory: AutolocatorMemory) => void;
+  removeAutolocatorMemory: (id: number) => void;
+  clearAutolocatorMemories: () => void;
+  gotoAutolocatorMemory: (id: number) => void;
   setSystemSetting: (key: keyof SystemSettings, value: string) => void;
 }
 
@@ -140,6 +143,22 @@ export const useAppStore = create<AppStore>((set) => ({
     set((state) => ({
       autolocator: [...state.autolocator, memory],
     })),
+
+  removeAutolocatorMemory: (id: number) =>
+    set((state) => ({
+      autolocator: state.autolocator.filter((m) => m.id !== id),
+    })),
+
+  clearAutolocatorMemories: () => set({ autolocator: [] }),
+
+  gotoAutolocatorMemory: (id: number) =>
+    set((state) => {
+      const memory = state.autolocator.find((m) => m.id === id);
+      if (!memory) return {};
+      return {
+        transport: { ...state.transport, position: memory.timecode },
+      };
+    }),
 
   setSystemSetting: (key: keyof SystemSettings, value: string) =>
     set((state) => ({

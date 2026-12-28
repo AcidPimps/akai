@@ -623,7 +623,70 @@
   justify-content: center;
 }
 
-/* ---- Responsive ---- */
+/* ---- Autolocator ---- */
+.autolocator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.autolocator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.autolocator-memory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.memory-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.memory-name {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.autolocator-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.autolocator-timecode {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.autolocator-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2);
+  background: rgba(196, 30, 58, 0.1);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
+
+.autolocator-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+}
 @media (max-width: 1023px) {
   .sidebar {
     width: var(--sidebar-collapsed-width);

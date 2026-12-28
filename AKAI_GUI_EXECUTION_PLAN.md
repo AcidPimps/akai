@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros) y Fase 10 (Mezclador, medidores y grabación) completadas con estado `PASS`.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros), Fase 10 (Mezclador, medidores y grabación) y Fase 11 (Proyectos, discos y persistencia) completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -614,7 +614,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 11 — Proyectos, discos y persistencia
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Crear/abrir/guardar/cerrar proyectos con formato versionado (1.0.0), store Zustand con acciones openProject/saveProject/closeProject/newProject/setProjectName/markSaved, componente ProjectManager integrado en App.tsx, serialización/deserialización con validación de versión, round-trip verificado, protección contra sobrescritura implícita (download Blob), tests unitarios (12) y de componente (11). Gate 11 superado.
 
 ### Skills
 

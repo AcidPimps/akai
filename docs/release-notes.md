@@ -46,5 +46,6 @@
 - Fase 8: Edición no destructiva (COPY/CUT/ERASE/PASTE/OVERLAY/INSERT/SPLIT/TRIM, undo/redo, clipboard 10 slots)
 - Fase 9: Libraries, grupos y macros (CRUD completo, reset para tests, IDs únicos, Library stale-reference fix)
 - Fase 10: Mezclador, medidores y grabación simulada (channel strips, RecordingState, meterLevels, armado/disarmado de pistas)
+- Fase 11: Persistencia de proyectos (nuevo/abrir/guardar/cerrar, formato versionado 1.0.0, store Zustand con openProject/saveProject/closeProject/newProject/setProjectName/markSaved, componente ProjectManager, tests 12 unitarios + 11 de componente)
 
 ### v0.1.0 — 28-12-2026

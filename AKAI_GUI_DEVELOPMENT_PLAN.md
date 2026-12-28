@@ -1170,6 +1170,8 @@ rendimiento.
 
 ### Fase 8 --- Proyectos, discos e intercambio
 
+**Estado: PASS (completada en Fase 11 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
+
 Tareas: 1. Crear/abrir/guardar proyecto local. 2. Validación de formato.
 3. Directorio y listado. 4. Modelo de discos. 5. SCSI IDs como datos de
 configuración, sin acceder a hardware. 6. Import/export simulados. 7.

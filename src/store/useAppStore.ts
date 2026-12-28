@@ -14,6 +14,7 @@ import type {
   GroupPreset,
   Macro,
   MacroCommand,
+  RecordingState,
 } from '@/types';
 
 type ConnectionMode = 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED';
@@ -97,6 +98,8 @@ export interface AppStore {
   activeLibrary: Library | null;
   groups: GroupPreset[];
   macros: Macro[];
+  recording: RecordingState;
+  meterLevels: Record<string, number>;
   setMode: (mode: ConnectionMode) => void;
   setProject: (project: Project | null) => void;
   newProject: () => void;
@@ -128,6 +131,10 @@ export interface AppStore {
   deleteMacro: (id: string) => void;
   runMacro: (id: string) => void;
   resetLibraryGroupsMacros: () => void;
+  setRecordingState: (partial: Partial<RecordingState>) => void;
+  armTrack: (trackId: string) => void;
+  disarmTrack: (trackId: string) => void;
+  setMeterLevel: (trackId: string, level: number) => void;
 }
 
 let libCounter = 0;
@@ -153,6 +160,15 @@ export const useAppStore = create<AppStore>((set) => ({
   activeLibrary: null,
   groups: [],
   macros: [],
+  recording: {
+    isRecording: false,
+    isArmed: false,
+    armedTracks: [],
+    recordMode: 'NORMAL',
+    punchMode: 'NORMAL',
+    inputSource: 'ANALOG',
+  },
+  meterLevels: {},
 
   setMode: (mode: ConnectionMode) => set({ mode, connectionStatus: mode }),
 
@@ -387,6 +403,50 @@ export const useAppStore = create<AppStore>((set) => ({
       })),
       editHistory: [],
       editSelection: { trackId: null, start: null, end: null },
+      recording: {
+        isRecording: false,
+        isArmed: false,
+        armedTracks: [],
+        recordMode: 'NORMAL',
+        punchMode: 'NORMAL',
+        inputSource: 'ANALOG',
+      },
+      meterLevels: {},
     });
   },
+
+  setRecordingState: (partial: Partial<RecordingState>) =>
+    set((state) => ({
+      recording: { ...state.recording, ...partial },
+    })),
+
+  armTrack: (trackId: string) =>
+    set((state) => {
+      const already = state.recording.armedTracks.includes(trackId);
+      if (already) return {};
+      return {
+        recording: {
+          ...state.recording,
+          armedTracks: [...state.recording.armedTracks, trackId],
+          isArmed: true,
+        },
+      };
+    }),
+
+  disarmTrack: (trackId: string) =>
+    set((state) => {
+      const next = state.recording.armedTracks.filter((id) => id !== trackId);
+      return {
+        recording: {
+          ...state.recording,
+          armedTracks: next,
+          isArmed: next.length > 0,
+        },
+      };
+    }),
+
+  setMeterLevel: (trackId: string, level: number) =>
+    set((state) => ({
+      meterLevels: { ...state.meterLevels, [trackId]: Math.max(0, Math.min(100, level)) },
+    })),
 }));

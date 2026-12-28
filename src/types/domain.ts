@@ -211,7 +211,7 @@ export type InputSource = 'ANALOG' | 'DIGITAL';
 export interface RecordingState {
   isRecording: boolean;
   isArmed: boolean;
-  armedTracks: number[];
+  armedTracks: string[];
   recordMode: RecordMode;
   punchMode: PunchMode;
   inputSource: InputSource;

@@ -1090,12 +1090,127 @@
   color: var(--color-text-muted);
 }
 
+/* ---- Mixer ---- */
+.mixer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mixer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mixer-recording {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.rec-status {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.mixer-channels {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.mixer-channel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 150px;
+  padding: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.mixer-channel.armed {
+  border-color: var(--color-warning);
+}
+
+.mixer-channel.recording {
+  border-color: var(--color-danger);
+}
+
+.channel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.channel-num {
+  font-size: var(--font-size-xs);
+  color: var(--color-warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.channel-name {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  flex: 1;
+  text-align: center;
+}
+
+.channel-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.channel-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.channel-buttons {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.channel-output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.output-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.mixer-status {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
 @media (max-width: 1023px) {
-  .sidebar {
-    width: var(--sidebar-collapsed-width);
+  .mixer-channels {
+    flex-wrap: nowrap;
   }
-  .grid-controls {
-    flex-wrap: wrap;
+}
+
+@media (max-width: 767px) {
+  .mixer-channels {
+    overflow-x: auto;
   }
 }
 

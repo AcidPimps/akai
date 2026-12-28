@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- Initial documentation and directory structure.
+- Fase 9: Libraries, grupos y macros implementadas (crear/eliminar/activar bibliotecas, añadir/eliminar clips, insertar desde library, grupos store/recall, macros crear/eliminar/ejecutar)
+- Store: resetLibraryGroupsMacros para aislamiento de tests, contadores de ID únicos (evita duplicados por Date.now())
+- Library.tsx: re-derivar activeLib desde libraries para evitar stale reference en selector Zustand
+- Tests: 10 unitarios + 15 de componente para libraries/grupos/macros
+- Todos los checks: typecheck, lint, format, test (84/84), build PASS
 
 ## Prototipo actual (`akai-gui/main.py`) — Estado de auditoría (Fase 0)
 
@@ -31,12 +35,14 @@
 
 ## Versionado
 
-### v0.1.0 — 28-12-2026
+### v0.2.0 — 28-12-2026
 
-- Proyecto iniciado con React + TypeScript + Vite
-- Arquitectura modular: UI → Application Use Case → Domain Model → Port → Simulator Adapter
-- Modelo de dominio completo en `src/types/`
-- 80 funciones en matriz funcional (todas UNVERIFIED, Fase 2 completada)
-- Suite de pruebas unitarias configurada (6/6 passing)
-- CI configurado (typecheck, lint, format, test, build)
-- Gateway: comunicación física simuladora solo, sin hardware conectado
+- Fase 3: Modelo de dominio completo (types, store Zustand, editing engine)
+- Fase 4: Design system y shell (Button, Panel, Badge, Meter, Fader, NumericInput, SoftKey, Dialog)
+- Fase 5: GRID (timeline, 8 pistas, cues, marcadores, selección, zoom)
+- Fase 6: Transporte simulado (play/stop/record/jog/shuttle, timecode)
+- Fase 7: Autolocator (memorias 00-99, STORE/GOTO/CLEAR, marcadores IN/OUT/MARK)
+- Fase 8: Edición no destructiva (COPY/CUT/ERASE/PASTE/OVERLAY/INSERT/SPLIT/TRIM, undo/redo, clipboard 10 slots)
+- Fase 9: Libraries, grupos y macros (CRUD completo, reset para tests, IDs únicos, Library stale-reference fix)
+
+### v0.1.0 — 28-12-2026

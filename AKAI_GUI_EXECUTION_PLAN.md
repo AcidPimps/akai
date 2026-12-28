@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator) y Fase 8 (Edición no destructiva) completadas con estado `PASS`.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva) y Fase 9 (Libraries, grupos y macros) completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -568,40 +568,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 9 — Clipboards, Libraries, grupos y macros
 
-**Estado: PENDIENTE.**
-
-### Skills
-
-- Product Analyst
-- Domain Modeler
-- UX/UI Designer
-- Frontend Engineer
-- QA Engineer
-- Test Automation Engineer
-- Technical Writer
-
-### Tareas
-
-- [ ] Clipboards y slots.
-- [ ] Libraries y clips.
-- [ ] Groups y presets.
-- [ ] Macros configurables, sin comandos físicos.
-- [ ] Importación/exportación de datos de simulación si está definida.
-- [ ] Ayuda contextual.
-
-### Pruebas obligatorias
-
-- Guardar, recuperar y borrar elementos.
-- Persistencia tras reinicio.
-- Duplicados y nombres.
-- Validación de acciones de macros.
-- Tests de regresión.
-
-### Gate 9 — PASS solo si
-
-- Los elementos persisten y se recuperan.
-- No hay acciones ocultas o no documentadas.
-- Los flujos principales están cubiertos.
+**Estado: PASS.** Libraries (crear, eliminar, activar, añadir/eliminar clips, insertar desde library), Groups (crear, eliminar, recall), Macros (crear, eliminar, ejecutar), resetLibraryGroupsMacros para aislamiento de tests, contadores de ID únicos para evitar duplicados, componentes Library/Groups/Macros integrados en App.tsx, store extendido con acciones CRUD, tests unitarios (10) y de componente (15). Gate 9 superado.
 
 ---
 

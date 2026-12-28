@@ -7,6 +7,7 @@ import { Autolocator } from '@/components/Autolocator';
 import { Library } from '@/components/Library';
 import { Groups } from '@/components/Groups';
 import { Macros } from '@/components/Macros';
+import { Mixer } from '@/components/Mixer';
 import { Dl1500Panel } from '@/components/Dl1500Panel';
 import { ModeSelector } from '@/components/ModeSelector';
 import { Badge } from '@/components/ui';
@@ -36,6 +37,7 @@ export default function App() {
           <Transport />
           <Editor />
           <Macros />
+          <Mixer />
         </main>
       </div>
       <footer className="status-bar">

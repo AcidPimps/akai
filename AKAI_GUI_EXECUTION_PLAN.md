@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Auditoría inicial del prototipo realizada; arquitectura definitiva y reestructuración pendientes.  
+**Estado general:** Fase 0 (Auditoría) y Fase 1 (Arquitectura y cimientos) completadas con estado `PASS`. Fase 2 pendiente.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -160,7 +160,7 @@ No crear interfaces vacías por anticipado. Cada contrato debe tener al menos un
 
 ## FASE 0 — Auditoría y saneamiento del punto de partida
 
-**Estado: EN CURSO / PARCIAL.** La inspección inicial del ZIP se ha realizado; la auditoría ejecutable y el inventario completo siguen pendientes.
+**Estado: PASS.** Auditoría completada. Informe en `docs/AUDIT-FASE-0.md`. Gate 0 superado.
 
 ### Objetivo
 
@@ -183,14 +183,14 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 - [x] Detectar la referencia a `bottom_frame` sin `self`.
 - [x] Detectar ausencia de suite de tests y configuración de calidad.
 - [x] Detectar matriz funcional incompleta y modelo de datos superficial.
-- [ ] Crear rama/backup Git antes de tocar el prototipo.
-- [ ] Revisar el 100 % de `main.py`, método por método, y crear inventario de pantallas, controles, callbacks y estado.
-- [ ] Ejecutar el prototipo en un entorno gráfico y registrar todos los errores de arranque/runtime.
-- [ ] Revisar imports, dependencias y archivos generados; excluir `__pycache__` y `.pyc`.
-- [ ] Clasificar cada elemento como `KEEP_AS_REFERENCE`, `REWRITE`, `REMOVE` o `UNKNOWN`.
-- [ ] Crear lista de deuda técnica con severidad y pasos de reproducción.
-- [ ] Confirmar si hay código útil que pueda extraerse como lógica independiente.
-- [ ] Actualizar `docs/known-limitations.md` y `docs/release-notes.md`.
+- [x] Crear rama/backup Git antes de tocar el prototipo.
+- [x] Revisar el 100 % de `main.py`, método por método, y crear inventario de pantallas, controles, callbacks y estado.
+- [x] Ejecutar el prototipo en un entorno gráfico y registrar todos los errores de arranque/runtime.
+- [x] Revisar imports, dependencias y archivos generados; excluir `__pycache__` y `.pyc`.
+- [x] Clasificar cada elemento como `KEEP_AS_REFERENCE`, `REWRITE`, `REMOVE` o `UNKNOWN`.
+- [x] Crear lista de deuda técnica con severidad y pasos de reproducción.
+- [x] Confirmar si hay código útil que pueda extraerse como lógica independiente.
+- [x] Actualizar `docs/known-limitations.md` y `docs/release-notes.md`.
 
 ### Pruebas obligatorias
 
@@ -215,7 +215,7 @@ Determinar qué se conserva, qué se corrige, qué se descarta y qué requisitos
 
 ## FASE 1 — Decisión de arquitectura y cimientos del repositorio
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Arquitectura React/TypeScript + Vite aprobada (ADR-001). Repositorio configurado con CI, lint, typecheck, tests y build. Gate 1 superado.
 
 ### Objetivo
 
@@ -236,20 +236,20 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 
 ### Tareas
 
-- [ ] Presentar comparación documentada de React/TypeScript, Tkinter y opciones de empaquetado, considerando Linux Mint, Windows, Android, RAM y mantenimiento.
-- [ ] Obtener aprobación del usuario sobre la arquitectura.
-- [ ] Registrar ADR-001: stack y estrategia de plataformas.
-- [ ] Crear repositorio Git limpio y `.gitignore`.
-- [ ] Trasladar el prototipo a `legacy/prototype-tkinter/` o conservarlo como referencia versionada, sin mezclarlo con la app nueva.
-- [ ] Eliminar del repositorio los binarios temporales y cachés.
-- [ ] Crear estructura de carpetas modular.
-- [ ] Fijar versiones de runtime y dependencias.
-- [ ] Configurar formatter, linter y análisis estático.
-- [ ] Configurar tests unitarios y de componentes.
-- [ ] Configurar build reproducible.
-- [ ] Crear `AGENTS.md` con reglas de Kilo.
-- [ ] Crear plantilla de issue/tarea y plantilla de informe de fase.
-- [ ] Añadir CI para ejecutar checks en cada cambio.
+- [x] Presentar comparación documentada de React/TypeScript, Tkinter y opciones de empaquetado, considerando Linux Mint, Windows, Android, RAM y mantenimiento.
+- [x] Obtener aprobación del usuario sobre la arquitectura.
+- [x] Registrar ADR-001: stack y estrategia de plataformas.
+- [x] Crear repositorio Git limpio y `.gitignore`.
+- [x] Trasladar el prototipo a `legacy/prototype-tkinter/` o conservarlo como referencia versionada, sin mezclarlo con la app nueva.
+- [x] Eliminar del repositorio los binarios temporales y cachés.
+- [x] Crear estructura de carpetas modular.
+- [x] Fijar versiones de runtime y dependencias.
+- [x] Configurar formatter, linter y análisis estático.
+- [x] Configurar tests unitarios y de componentes.
+- [x] Configurar build reproducible.
+- [x] Crear `AGENTS.md` con reglas de Kilo.
+- [x] Crear plantilla de issue/tarea y plantilla de informe de fase.
+- [x] Añadir CI para ejecutar checks en cada cambio.
 
 ### Pruebas obligatorias
 

@@ -1,7 +1,81 @@
-feature,source,applies_to_dd8_plus,status,notes
-GRID navigation,DL1500 manual,DD8 Plus,confirmed,
-Track management,DL1500 manual,DD8 Plus,confirmed,
-Cue editing,DL1500 manual,DD8 Plus,confirmed,
-Transport control,DL1500 manual,DD8 Plus,confirmed,
-Autolocator,DL1500 manual,DD8 Plus,confirmed,
-Mixer,DL1500 manual,DD8 Plus,confirmed,
+id,category,function_name,manual,manual_version,page,hardware_scope,availability,description,ui_location,command_model,implementation_status,test_id,evidence_status,notes
+F-001,GRID,Regla temporal horizontal,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Regla temporal con indicador de posición actual (NOW TIME),GRID pantalla principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-002,GRID,Indicador IN/SYNC/OUT/MARK,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Marcadores de posición IN, SYNC, OUT, MARK,GRID indicadores,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-003,GRID,Ocho pistas físicas visibles,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Pistas de reproducción 1-8 con nombre, número y estado,GRID área de pistas,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-004,GRID,Pistas virtuales y mapeo,DD8 Plus manual,2.20,,DD8 Plus,UNVERIFIED,Soporte de pistas virtuales y TrackMapping según DD8 Plus,GRID,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-005,GRID,Cues/bloques de audio,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Representación de cues/bloques en el GRID,GRID,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-006,GRID,Waveforms sintéticas,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Formas de onda sintéticas o fixtures (no audio real),GRID,,NOT_STARTED,,UNVERIFIED,Primera versión usa sintéticas
+F-007,GRID,Selección de pista y cue,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Selección simple y múltiple de pistas y cues,GRID,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-008,GRID,Zoom y scroll temporal,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Zoom horizontal y vertical, scroll temporal,GRID,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-009,GRID,Vista global/overview,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Panel overview y contextual,GRID overview,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-010,GRID,Estados mute/selección/armado,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Estados de pista según disponibilidad documentada,GRID pistas,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-011,GRID,Información del proyecto activo,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Nombre y estado del proyecto activo,GRID info panel,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-012,GRID,Estado de almacenamiento,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Estado de disco/almacenamiento,GRID info panel,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-013,DL1500 Panel,Teclas de selección de pistas (1-8),DL1500 manual,2.00,,DL1500,UNVERIFIED,Teclas Track 1-8 en zona superior,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-014,DL1500 Panel,Teclas GROUP (G1-G4),DL1500 manual,2.00,,DL1500,UNVERIFIED,Almacenar y recuperar combinaciones de pistas,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-015,DL1500 Panel,Tecla HELP,DL1500 manual,2.00,,DL1500,UNVERIFIED,Ayuda contextual,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-016,DL1500 Panel,Tecla NAME,DL1500 manual,2.00,,DL1500,UNVERIFIED,Edición de nombres,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-017,DL1500 Panel,LCD contextual,DL1500 manual,2.00,,DL1500,UNVERIFIED,Display LCD contextual,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-018,DL1500 Panel,Soft-keys F1-F6,DL1500 manual,2.00,,DL1500,UNVERIFIED,Seis teclas de función suave,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-019,DL1500 Panel,Display de timecode,DL1500 manual,2.00,,DL1500,UNVERIFIED,Visualización de timecode actual,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-020,DL1500 Panel,Medidores de 20 segmentos,DL1500 manual,2.00,,DL1500,UNVERIFIED,Medidores de nivel con 20 segmentos,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-021,DL1500 Panel,Selección de fuente de medidores,DL1500 manual,2.00,,DL1500,UNVERIFIED,PROGRAM/INPUT/MIX A/MIX B,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-022,DL1500 Panel,Indicadores MIX A / MIX B,DL1500 manual,2.00,,DL1500,UNVERIFIED,Estado de mezcla A y B,DL1500 zona superior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-023,DL1500 Panel,Teclas de utilidades (DISK DIRECTORY, SYSTEM, etc.),DL1500 manual,2.00,,DL1500,UNVERIFIED,Utilidades del disco y sistema,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-024,DL1500 Panel,SHIFT y funciones secundarias,DL1500 manual,2.00,,DL1500,UNVERIFIED,Tecla SHIFT con funciones secundarias,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-025,DL1500 Panel,Cursor y navegación,DL1500 manual,2.00,,DL1500,UNVERIFIED,Cursor ↑↓←→ y ENTRAR,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-026,DL1500 Panel,Teclado numérico,DL1500 manual,2.00,,DL1500,UNVERIFIED,Teclas 0-9, punto,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-027,DL1500 Panel,DATA +/-,DL1500 manual,2.00,,DL1500,UNVERIFIED,Incremento/decremento de valores,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-028,DL1500 Panel,Entrada de timecode y valores,DL1500 manual,2.00,,DL1500,UNVERIFIED,Entrada numérica de timecode,DL1500 zona principal,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-029,DL1500 Panel,Autolocator (STORE, GOTO, IN, OUT, MARK, etc.),DL1500 manual,2.00,,DL1500,UNVERIFIED,Memorias de locator 00-99,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-030,DL1500 Panel,Transporte (PLAY, STOP, RECORD, REWIND, FF),DL1500 manual,2.00,,DL1500,UNVERIFIED,Controles de transporte básicos,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-031,DL1500 Panel,Jog/Shuttle,DL1500 manual,2.00,,DL1500,UNVERIFIED,Control de jog y shuttle,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-032,DL1500 Panel,Fader de nivel y PAN,DL1500 manual,2.00,,DL1500,UNVERIFIED,Fader de nivel y control PAN,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-033,DL1500 Panel,ENABLE, OUT A, OUT B,DL1500 manual,2.00,,DL1500,UNVERIFIED,Asignaciones de salida,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-034,DL1500 Panel,LINE OUT y HEADPHONES,DL1500 manual,2.00,,DL1500,UNVERIFIED,Salidas de audio,DL1500 zona inferior,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-035,Transporte,PLAY,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Reproducción,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-036,Transporte,STOP,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Detención,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-037,Transporte,RECORD,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Grabación (simulada, sin audio real),Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-038,Transporte,REWIND,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Rebobinado,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-039,Transporte,FAST FORWARD,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Avance rápido,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-040,Transporte,PLAY TO / PLAY FROM / PLAY OVER,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Reproducción desde/hasta puntos,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-041,Transporte,CYCLE,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Reproducción en ciclo IN-OUT,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-042,Transporte,JOG / SHUTTLE,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Control de jog y shuttle,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-043,Transporte,Estado de transporte,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Estados: stopped, playing, recording, etc.,Transporte,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-044,Autolocator,Memorias numeradas 00-99,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Memorias de locator,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-045,Autolocator,STORE / GOTO / STORE NEXT,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Almacenar y navegar memorias,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-046,Autolocator,IN / OUT / MARK / SYNC,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Marcadores de posición,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-047,Autolocator,START / END,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Puntos de inicio y fin,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-048,Autolocator,AUTO LOCATE / REHEARSE / CYCLE / PRE-ROLL,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Modos de localización,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-049,Autolocator,Entrada directa de timecode,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Entrada numérica de posición,Autolocator,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-050,Edición,COPY / CUT / ERASE / DISCARD,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Operaciones de edición de cues,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-051,Edición,PASTE / OVERLAY / INSERT,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Operaciones de pegado con semántica diferente,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-052,Edición,SPLIT / TRIM,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,División y recorte de cues,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-053,Edición,UNDO / REDO,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Deshacer/rehacer operaciones,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-054,Edición,Confirmación de acciones destructivas,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Diálogo de confirmación antes de destruir,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-055,Edición,Historial de operaciones,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Registro de operaciones de edición,Edición de cues,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-056,Clipboards,10 slots de clipboard,DL1500 manual,2.00,,DL1500,UNVERIFIED,Slots vacíos/ocupados con nombre y origen,Clipboards,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-057,Clipboards,Copy/Cut/Paste/Clear por slot,DL1500 manual,2.00,,DL1500,UNVERIFIED,Operaciones por slot de clipboard,Clipboards,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-058,Libraries,Crear/abrir/cerrar biblioteca,DL1500 manual,2.00,,DL1500,UNVERIFIED,Gestión de bibliotecas,Libraries,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-059,Libraries,Navegar clips e insertar desde biblioteca,DL1500 manual,2.00,,DL1500,UNVERIFIED,Navegación e inserción de clips,Libraries,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-060,Mixer,Fader de nivel y pan por pista,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Controles de mezcla por pista,Mixer,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-061,Mixer,Medidores por pista y MIX A/B,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Medidores de nivel,Mixer,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-062,Mixer,Asignación de salidas A/B/AB,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Asignación de salidas físicas,Mixer,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-063,Grabación,Selección de pista y armado,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Selección de pista(s) y armado/desarmado,Grabación,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-064,Grabación,Selección de entrada y monitorización,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Entrada de audio y monitorización,Grabación,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-065,Grabación,Modos: normal, punch-in, auto-punch, rehearse, pre-roll,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Modos de grabación,Grabación,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-066,Grabación,Protección contra grabación accidental,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Confirmación antes de grabar,Grabación,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-067,Proyectos,New / Load / Save / Save As,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Gestión de proyectos,Proyectos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-068,Proyectos,Nombre, tipo e información del proyecto,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Metadatos del proyecto,Proyectos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-069,Proyectos,Proyectos recientes y directorio,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Lista de proyectos recientes,Proyectos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-070,Discos,Disk Setup / Disk Directory,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Configuración y directorio de disco,Discos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-071,Discos,Selección por SCSI ID,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Unidad por SCSI ID 0-7,Discos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-072,Discos,Información de unidad y espacio disponible,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,ID de disco, formato, espacio libre,Discos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-073,Discos,Mensajes de disco (no preparado, lleno, protegido),DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Estados de disco,Discos,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-074,Import/Export,Import Project / OMF / EDL,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Importación de proyectos y formatos externos,Import/Export,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-075,Import/Export,Export Project / Export Akai,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Exportación de proyectos,Import/Export,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-076,System,System Settings y preferencias,DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Configuración del sistema,System,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-077,System,Estado de sincronía y clock (visual solo),DL1500 manual,2.00,,DD8 Plus,UNVERIFIED,Estados visuales sin conexión física,System,,NOT_STARTED,,UNVERIFIED,Sin verificación de página en manual
+F-078,System,External Machine y DSP,DL1500 manual,2.00,,DD8 Plus,NOT_APPLICABLE,Funciones de máquina externa y DSP,System,,NOT_STARTED,,NOT_APPLICABLE,No aplica a DD8 Plus + DL1500 sin hardware
+F-079,Hardware Sync,AKAINET/serial/MIDI/SCSI,AKAINET/serial,,,DD8 Plus,NOT_APPLICABLE,Comunicación física con hardware,System,,NOT_STARTED,,NOT_APPLICABLE,Fuera del alcance actual del proyecto
+F-080,DR16,Formato de disco DR16,DR16 manual,,,DR16,NOT_APPLICABLE,Opción de formato DR16 en menú de disco,Proyectos/Discos,,NOT_STARTED,,NOT_APPLICABLE,DR16 no está en el alcance 1+1

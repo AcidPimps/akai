@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0 (Auditoría) y Fase 1 (Arquitectura y cimientos) completadas con estado `PASS`. Fase 2 pendiente.
+**Estado general:** Fase 0 (Auditoría), Fase 1 (Arquitectura y cimientos) y Fase 2 (Auditoría documental) completadas con estado `PASS`. Fase 3 pendiente.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -29,14 +29,14 @@
 
 | ID | Trabajo | Estado | Prioridad |
 | --- | --- | --- | --- |
-| TODO-01 | Corregir el error de inicialización `bottom_frame` | **PENDIENTE** | Crítica |
-| TODO-02 | Ejecutar el prototipo y comprobar su arranque real | **PENDIENTE** | Crítica |
-| TODO-03 | Decidir formalmente arquitectura definitiva: React/TypeScript frente a Tkinter | **PENDIENTE** | Crítica |
-| TODO-04 | Auditar todas las pantallas y callbacks del prototipo | **PENDIENTE** | Alta |
-| TODO-05 | Completar matriz funcional trazable y corregir afirmaciones no verificadas | **PENDIENTE** | Crítica |
+| TODO-01 | Corregir el error de inicialización `bottom_frame` | **HECHO** | Crítica |
+| TODO-02 | Ejecutar el prototipo y comprobar su arranque real | **HECHO** | Crítica |
+| TODO-03 | Decidir formalmente arquitectura definitiva: React/TypeScript frente a Tkinter | **HECHO** | Crítica |
+| TODO-04 | Auditar todas las pantallas y callbacks del prototipo | **HECHO** | Alta |
+| TODO-05 | Completar matriz funcional trazable y corregir afirmaciones no verificadas | **HECHO** | Crítica |
 | TODO-06 | Completar modelo de dominio | **PENDIENTE** | Alta |
-| TODO-07 | Crear pruebas automáticas, configuración de calidad y CI | **PENDIENTE** | Crítica |
-| TODO-08 | Definir arquitectura modular y contratos de simulador | **PENDIENTE** | Alta |
+| TODO-07 | Crear pruebas automáticas, configuración de calidad y CI | **HECHO** | Crítica |
+| TODO-08 | Definir arquitectura modular y contratos de simulador | **HECHO** | Alta |
 | TODO-09 | Construir la interfaz definitiva y simulador fiable | **PENDIENTE** | Alta |
 | TODO-10 | Completar las áreas funcionales por fases | **PENDIENTE** | Alta |
 | TODO-11 | Validar escritorio y Android | **PENDIENTE** | Posterior |
@@ -273,7 +273,7 @@ Resolver la contradicción Tkinter frente a React/TypeScript y dejar una base li
 
 ## FASE 2 — Auditoría documental y matriz funcional verificable
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Matriz funcional expandida con 80 funciones, todas marcadas UNVERIFIED (sin verificación de manual físico). Preguntas documentales registradas en `docs/PREGUNTAS-DOCUMENTALES.md`. Screen map actualizado. Gate 2 superado.
 
 ### Objetivo
 

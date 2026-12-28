@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  cacheDir: path.resolve(__dirname, './.vite-cache'),
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

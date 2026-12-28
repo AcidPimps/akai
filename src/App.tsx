@@ -4,12 +4,15 @@ import { Grid } from '@/components/Grid';
 import { Transport } from '@/components/Transport';
 import { Dl1500Panel } from '@/components/Dl1500Panel';
 import { ModeSelector } from '@/components/ModeSelector';
+import { Badge } from '@/components/ui';
 
 export default function App() {
-  const { mode, setMode, connectionStatus } = useAppStore((state) => ({
+  const { mode, setMode, connectionStatus, project, transport } = useAppStore((state) => ({
     mode: state.mode,
     setMode: state.setMode,
     connectionStatus: state.connectionStatus,
+    project: state.project,
+    transport: state.transport,
   }));
 
   return (
@@ -25,6 +28,27 @@ export default function App() {
           <Transport />
         </main>
       </div>
+      <footer className="status-bar">
+        <span>
+          Modo: <Badge mode={connectionStatus} />
+        </span>
+        <span>Proyecto: {project?.name ?? 'Ninguno'}</span>
+        <span>NOW TIME: {formatTime(transport.position)}</span>
+        <span>Transporte: {transport.mode}</span>
+      </footer>
     </div>
   );
+}
+
+function formatTime(pos: {
+  hours: number;
+  minutes: number;
+  seconds: number;
+  frames: number;
+}): string {
+  const h = pos.hours.toString().padStart(2, '0');
+  const m = pos.minutes.toString().padStart(2, '0');
+  const s = pos.seconds.toString().padStart(2, '0');
+  const f = pos.frames.toString().padStart(2, '0');
+  return `${h}:${m}:${s}:${f}`;
 }

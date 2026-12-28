@@ -44,7 +44,7 @@ Este documento define las reglas de trabajo para el agente Kilo en el proyecto A
 ## Comandos disponibles
 
 | Comando | Propósito |
-|---------|-----------|
+| --------- | ----------- |
 | `npm run dev` | Servidor de desarrollo (Vite) |
 | `npm run build` | Build de producción (tsc + vite build) |
 | `npm run test` | Ejecutar pruebas unitarias (Vitest) |

@@ -1,4 +1,6 @@
 import { useAppStore } from '@/store/useAppStore';
+import { Badge } from '@/components/ui';
+import { Button } from '@/components/ui';
 
 interface HeaderProps {
   connectionStatus: string;
@@ -7,8 +9,6 @@ interface HeaderProps {
 export function Header({ connectionStatus }: HeaderProps) {
   const { setMode } = useAppStore((state) => ({ setMode: state.setMode }));
 
-  const badgeClass = `connection-badge connection-${connectionStatus.toLowerCase()}`;
-
   return (
     <header className="header">
       <div className="header-left">
@@ -16,24 +16,32 @@ export function Header({ connectionStatus }: HeaderProps) {
         <span className="subtitle">GUI Simulator — Modo Simulador</span>
       </div>
       <div className="header-center">
-        <div className="timecode-display">00:00:00:00</div>
+        <div className="timecode-display" aria-label="Timecode actual">
+          00:00:00:00
+        </div>
       </div>
       <div className="header-right">
-        <span className={badgeClass}>{connectionStatus}</span>
-        <button
-          className="btn-akai"
+        <Badge
+          mode={
+            connectionStatus as 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED'
+          }
+        />
+        <Button
+          size="sm"
           onClick={() => setMode('SIMULATOR')}
           disabled={connectionStatus === 'SIMULATOR'}
+          aria-label="Activar modo simulador"
         >
           Simulador
-        </button>
-        <button
-          className="btn-akai"
+        </Button>
+        <Button
+          size="sm"
           onClick={() => setMode('DISCONNECTED')}
           disabled={connectionStatus === 'DISCONNECTED'}
+          aria-label="Activar modo offline"
         >
           Offline
-        </button>
+        </Button>
       </div>
     </header>
   );

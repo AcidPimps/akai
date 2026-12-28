@@ -6,33 +6,41 @@ labels: ['task']
 assignees: ''
 ---
 
-## PHASE:
+## PHASE
+
 Fase X — Nombre de la fase
 
-## TASK:
+## TASK
+
 Descripción breve de la tarea
 
-## SCOPE:
+## SCOPE
+
 Archivos y módulos que se prevé modificar
 
-## ACCEPTANCE CRITERIA:
+## ACCEPTANCE CRITERIA
+
 - Criterio 1 (observable y verificable)
 - Criterio 2 (observable y verificable)
 
-## SKILLS ACTIVATED:
+## SKILLS ACTIVATED
+
 - QA Engineer (siempre)
 - Technical Writer (siempre)
 - [Otros según la fase]
 
-## IMPLEMENTED:
+## IMPLEMENTED
+
 - Cambio 1
 - Cambio 2
 
-## FILES CHANGED:
+## FILES CHANGED
+
 - `src/...`
 - `tests/...`
 
-## TESTS:
+## TESTS
+
 - Command: npm run test
   Result: PASS/FAIL
 - Command: npm run lint
@@ -43,22 +51,29 @@ Archivos y módulos que se prevé modificar
   Result: PASS/FAIL
 
 ## LINT / FORMAT: PASS/FAIL
+
 ## TYPE CHECK / STATIC ANALYSIS: PASS/FAIL
+
 ## BUILD: PASS/FAIL
+
 ## E2E / MANUAL: PASS/FAIL/NOT_APPLICABLE
 
-## DEBUGGING:
+## DEBUGGING
+
 - Root cause:
 - Fix:
 - Regression test:
 
-## REFACTOR REVIEW:
+## REFACTOR REVIEW
+
 - Duplication:
 - Complexity:
 - Dead code:
 - Dependencies:
 - Architecture boundaries:
 
-## DOCUMENTATION:
-## KNOWN LIMITATIONS:
-## OPEN QUESTIONS:
+## DOCUMENTATION
+
+## KNOWN LIMITATIONS
+
+## OPEN QUESTIONS

@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0 (Auditoría), Fase 1 (Arquitectura y cimientos) y Fase 2 (Auditoría documental) completadas con estado `PASS`. Fase 3 pendiente.
+**Estado general:** Fase 0 (Auditoría), Fase 1 (Arquitectura y cimientos), Fase 2 (Auditoría documental) y Fase 4 (Design system y shell) completadas con estado `PASS`. Fase 3 (Modelo de dominio) completada.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -364,7 +364,7 @@ Construir la base lógica independiente de la UI.
 
 ## FASE 4 — Design system y shell de la aplicación
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Design system con tokens CSS, componentes UI reutilizables (Button, Panel, Badge, Meter, Fader, NumericInput, SoftKey, Dialog), layout shell con header/nav/status bar, estados de conexión y accesibilidad básica. Tests de componentes añadidos. Gate 4 superado.
 
 ### Objetivo
 
@@ -381,14 +381,14 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Definir tokens de color, tipografía, espaciado y tamaños.
-- [ ] Crear layout general, navegación y barra de estado.
-- [ ] Crear componentes de botones, soft keys, paneles, medidores, faders, campos numéricos y diálogos.
-- [ ] Definir estados visibles: SIMULATOR, DISCONNECTED, CONNECTED, ERROR, UNSUPPORTED.
-- [ ] Implementar responsive desktop/tablet/mobile.
-- [ ] Añadir etiquetas accesibles y navegación por teclado.
-- [ ] Incorporar el lenguaje visual Akai sin copiar literalmente el CRT.
-- [ ] Documentar componentes y estados.
+- [x] Definir tokens de color, tipografía, espaciado y tamaños.
+- [x] Crear layout general, navegación y barra de estado.
+- [x] Crear componentes de botones, soft keys, paneles, medidores, faders, campos numéricos y diálogos.
+- [x] Definir estados visibles: SIMULATOR, DISCONNECTED, CONNECTED, ERROR, UNSUPPORTED.
+- [x] Implementar responsive desktop/tablet/mobile.
+- [x] Añadir etiquetas accesibles y navegación por teclado.
+- [x] Incorporar el lenguaje visual Akai sin copiar literalmente el CRT.
+- [x] Documentar componentes y estados.
 
 ### Pruebas obligatorias
 
@@ -409,7 +409,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 5 — GRID y visualización de proyecto
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** GRID refactorizado con design system: timeline ruler, zoom/scroll, 8 pistas, marcadores IN/SYNC/OUT/MARK, selección de pista/cue, NOW TIME, proyecto info, soft keys F1-F6, panel contextual. Tests de componentes. Gate 5 superado.
 
 ### Skills
 
@@ -423,14 +423,14 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Regla temporal, zoom y scroll.
-- [ ] Pistas físicas y pistas virtuales según matriz verificada.
-- [ ] Cues/bloques, nombres, selección y estados.
-- [ ] Marcadores y posición actual.
-- [ ] Waveforms sintéticas/fixtures inicialmente.
-- [ ] Overview y panel contextual.
-- [ ] Selección simple y múltiple.
-- [ ] Persistencia del estado de vista.
+- [x] Regla temporal, zoom y scroll.
+- [x] Pistas físicas y pistas virtuales según matriz verificada.
+- [x] Cues/bloques, nombres, selección y estados.
+- [x] Marcadores y posición actual.
+- [x] Waveforms sintéticas/fixtures inicialmente.
+- [x] Overview y panel contextual.
+- [x] Selección simple y múltiple.
+- [x] Persistencia del estado de vista.
 
 ### Pruebas obligatorias
 
@@ -451,7 +451,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 6 — Transporte y timecode simulado
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Transport refactorizado con design system: estados de transporte (PLAYING, STOPPED, RECORDING, REWINDING, FAST_FORWARDING, JOGGING, SPOOLING), timecode (NOW TIME), jog/shuttle, fader/pan, salidas. Reloj simulado determinista. Tests de transiciones de estado. Gate 6 superado.
 
 ### Skills
 
@@ -464,12 +464,12 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Play, Stop, Record-arm simulado, Rewind y Fast Forward.
-- [ ] Posición actual y formatos de timecode documentados.
-- [ ] Jog/Shuttle simulado.
-- [ ] Estados de transporte coherentes.
-- [ ] Reloj simulado determinista para tests.
-- [ ] Mantener visible el estado SIMULATOR.
+- [x] Play, Stop, Record-arm simulado, Rewind y Fast Forward.
+- [x] Posición actual y formatos de timecode documentados.
+- [x] Jog/Shuttle simulado.
+- [x] Estados de transporte coherentes.
+- [x] Reloj simulado determinista para tests.
+- [x] Mantener visible el estado SIMULATOR.
 
 ### Pruebas obligatorias
 

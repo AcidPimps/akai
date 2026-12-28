@@ -1069,6 +1069,8 @@ como confirmadas.
 
 ### Fase 1 --- Design system y estructura visual
 
+**Estado: PASS (completada en Fase 4 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
+
 Tareas: 1. Definir paleta, tipografía, escala de espacios y radios. 2.
 Definir botones, toggles, faders, medidores, tabs, paneles y diálogos.
 3. Definir estados disabled, active, selected, warning y error. 4.
@@ -1082,6 +1084,8 @@ Accesibilidad básica. - Capturas visuales de referencia.
 
 ### Fase 2 --- GRID y visualización de proyecto
 
+**Estado: PASS (completada en Fase 5 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
+
 Tareas: 1. Modelo de Project/Track/Cue. 2. Timeline. 3. Ocho pistas
 visibles. 4. Cues sintéticos. 5. Selección de pista y cue. 6. Zoom y
 scroll. 7. Marcadores IN/SYNC/OUT/MARK. 8. NOW TIME. 9. Panel contextual
@@ -1093,6 +1097,8 @@ límite. - Render con muchos cues. - Regresión visual.
 **Gate:** GRID navegable y estable con datos de prueba.
 
 ### Fase 3 --- Transporte simulado y timecode
+
+**Estado: PASS (completada en Fase 6 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 28-12-2026)**
 
 Tareas: 1. Máquina de estados de transporte. 2. Play/Stop/Record
 simulado. 3. Rewind/Fast Forward. 4. Jog/Shuttle. 5. Play

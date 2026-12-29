@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros), Fase 10 (Mezclador, medidores y grabación), Fase 11 (Proyectos, discos y persistencia) y Fase 12 (Sistema, sincronía visual y diagnóstico) completadas con estado `PASS`.
+**Estado general:** Fases 0–12 completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -34,11 +34,11 @@
 | TODO-03 | Decidir formalmente arquitectura definitiva: React/TypeScript frente a Tkinter | **HECHO** | Crítica |
 | TODO-04 | Auditar todas las pantallas y callbacks del prototipo | **HECHO** | Alta |
 | TODO-05 | Completar matriz funcional trazable y corregir afirmaciones no verificadas | **HECHO** | Crítica |
-| TODO-06 | Completar modelo de dominio | **PENDIENTE** | Alta |
+| TODO-06 | Completar modelo de dominio | **HECHO** | Alta |
 | TODO-07 | Crear pruebas automáticas, configuración de calidad y CI | **HECHO** | Crítica |
 | TODO-08 | Definir arquitectura modular y contratos de simulador | **HECHO** | Alta |
-| TODO-09 | Construir la interfaz definitiva y simulador fiable | **PENDIENTE** | Alta |
-| TODO-10 | Completar las áreas funcionales por fases | **PENDIENTE** | Alta |
+| TODO-09 | Construir la interfaz definitiva y simulador fiable | **HECHO** | Alta |
+| TODO-10 | Completar las áreas funcionales por fases | **HECHO** | Alta |
 | TODO-11 | Validar escritorio y Android | **PENDIENTE** | Posterior |
 | TODO-12 | Investigar e implementar comunicación física en proyecto separado | **FUERA DEL ALCANCE ACTUAL** | No iniciar |
 
@@ -319,7 +319,7 @@ Definir qué debe hacer realmente la GUI para el conjunto DD8 Plus + DL1500.
 
 ## FASE 3 — Modelo de dominio y reglas de negocio
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Modelo de dominio completo en src/types/domain.ts (Project, Track, VirtualTrack, TrackMapping, Cue, TimePosition, TimecodeFormat, Marker, LocatorMemory, ClipboardSlot, Library, EditOperation, EditHistoryEntry, MixerChannel, OutputAssignment, RecordingState, TransportState, SystemSettings, DeviceStatus, Macro, GroupPreset, SyncStatus, DiagnosticEvent). Errores tipados, serialización 1.1.0, docs/data-model.md actualizado. Gate 3 superado.
 
 ### Objetivo
 
@@ -336,14 +336,14 @@ Construir la base lógica independiente de la UI.
 
 ### Tareas
 
-- [ ] Definir entidades: Project, Disk, Track, VirtualTrack, TrackMapping, Cue, TimePosition, TimecodeFormat, Marker, LocatorMemory, ClipboardSlot, Library, EditOperation, EditHistoryEntry, MixerChannel, OutputAssignment, RecordingState, TransportState, SystemSettings, DeviceStatus, Macro y GroupPreset.
-- [ ] Definir campos, tipos, invariantes y relaciones.
-- [ ] Definir representación exacta de timecode en frames/ticks; evitar floats para posiciones.
-- [ ] Definir validación de rangos, límites y estados.
-- [ ] Definir errores de dominio tipados.
-- [ ] Definir serialización y versionado de proyectos.
-- [ ] Completar `docs/data-model.md`.
-- [ ] Registrar ADRs cuando haya decisiones con alternativas relevantes.
+- [x] Definir entidades: Project, Disk, Track, VirtualTrack, TrackMapping, Cue, TimePosition, TimecodeFormat, Marker, LocatorMemory, ClipboardSlot, Library, EditOperation, EditHistoryEntry, MixerChannel, OutputAssignment, RecordingState, TransportState, SystemSettings, DeviceStatus, Macro y GroupPreset.
+- [x] Definir campos, tipos, invariantes y relaciones.
+- [x] Definir representación exacta de timecode en frames/ticks; evitar floats para posiciones.
+- [x] Definir validación de rangos, límites y estados.
+- [x] Definir errores de dominio tipados.
+- [x] Definir serialización y versionado de proyectos.
+- [x] Completar `docs/data-model.md`.
+- [x] Registrar ADRs cuando haya decisiones con alternativas relevantes.
 
 ### Pruebas obligatorias
 

@@ -40,3 +40,7 @@ akai-gui/__pycache__/
 *.pyc
 # Node
 node_modules/
+
+# Cache / test artifacts
+.vite-cache/
+test-results/

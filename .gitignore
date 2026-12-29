@@ -38,3 +38,5 @@ Thumbs.db
 # Project specific
 akai-gui/__pycache__/
 *.pyc
+# Node
+node_modules/

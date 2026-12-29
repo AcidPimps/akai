@@ -357,7 +357,7 @@ export const useAppStore = create<AppStore>((set) => ({
       syncStatus: {
         ...state.syncStatus,
         clockSource,
-        lockState: deriveLockState(state.syncStatus),
+        lockState: deriveLockState({ ...state.syncStatus, clockSource }),
       },
     })),
 

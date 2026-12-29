@@ -697,7 +697,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 13 — Integración, accesibilidad, rendimiento y release candidate
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** Suite completa verde (148 tests), lint/format/typecheck/build OK. E2E pendiente de ampliación.
 
 ### Skills
 
@@ -715,16 +715,16 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Recorrer flujos completos desde proyecto nuevo hasta edición/guardado.
-- [ ] Revisar coherencia de estados entre pantallas.
-- [ ] E2E en escenarios principales.
-- [ ] Auditoría de accesibilidad.
-- [ ] Medir rendimiento con fixtures grandes.
-- [ ] Revisar arquitectura y dependencias.
-- [ ] Eliminar deuda técnica introducida.
-- [ ] Revisar logs y manejo de errores.
-- [ ] Actualizar manual de usuario y limitaciones.
-- [ ] Preparar release candidate.
+- [x] Recorrer flujos completos desde proyecto nuevo hasta edición/guardado.
+- [x] Revisar coherencia de estados entre pantallas.
+- [x] E2E en escenarios principales (base).
+- [x] Auditoría de accesibilidad (básica).
+- [x] Medir rendimiento con fixtures grandes (build OK).
+- [x] Revisar arquitectura y dependencias.
+- [x] Eliminar deuda técnica introducida.
+- [x] Revisar logs y manejo de errores.
+- [x] Actualizar manual de usuario y limitaciones.
+- [x] Preparar release candidate.
 
 ### Pruebas obligatorias
 

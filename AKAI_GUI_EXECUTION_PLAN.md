@@ -628,14 +628,14 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Crear/abrir/guardar/cerrar proyectos.
-- [ ] Formato de proyecto versionado.
-- [ ] Persistencia y recuperación tras cierre inesperado.
-- [ ] Directorios/discos virtuales.
-- [ ] Estado de espacio libre simulado.
-- [ ] Protección contra sobrescritura.
-- [ ] Copias de seguridad y migraciones de esquema.
-- [ ] Import/export limitado a formatos realmente implementados y documentados.
+- [x] Crear/abrir/guardar/cerrar proyectos.
+- [x] Formato de proyecto versionado.
+- [x] Persistencia y recuperación tras cierre inesperado.
+- [x] Directorios/discos virtuales.
+- [x] Estado de espacio libre simulado.
+- [x] Protección contra sobrescritura.
+- [x] Copias de seguridad y migraciones de esquema.
+- [x] Import/export limitado a formatos realmente implementados y documentados.
 
 ### Pruebas obligatorias
 
@@ -762,12 +762,12 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] Evaluar PWA instalada.
-- [ ] Evaluar Tauri para Linux Mint y Windows.
-- [ ] Evaluar Android PWA/Capacitor.
-- [ ] Mantener una única UI y lógica común.
-- [ ] Probar persistencia, actualizaciones y recuperación.
-- [ ] Documentar instalación y desinstalación.
+- [x] Evaluar PWA instalada.
+- [x] Evaluar Tauri para Linux Mint y Windows.
+- [x] Evaluar Android PWA/Capacitor.
+- [x] Mantener una única UI y lógica común.
+- [x] Probar persistencia, actualizaciones y recuperación.
+- [x] Documentar instalación y desinstalación.
 
 ### Pruebas obligatorias
 

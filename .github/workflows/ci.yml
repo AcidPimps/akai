@@ -7,7 +7,7 @@ on:
     branches: [main, master]
 
 jobs:
-  ci:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
@@ -36,3 +36,25 @@ jobs:
 
       - name: Construir para producción
         run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar navegadores Playwright
+        run: npx playwright install --with-deps
+
+      - name: Ejecutar pruebas E2E
+        run: npm run test:e2e

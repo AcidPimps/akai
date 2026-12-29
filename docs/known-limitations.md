@@ -17,13 +17,16 @@
 - No AKAINET/serial/MIDI/SCSI protocols implemented.
 - DD8 Plus specific features pending verification against hardware.
 - No se representa señal de audio real (modo simulador estricto).
-- No hay persistencia de proyectos con formato versionado (implementado en TypeScript).
-- No hay motor de edición no destructiva (COPY, CUT, PASTE, etc. sin implementar en React).
+- La persistencia de proyectos usa formato versionado 1.1.0 con migración desde 1.0.0.
+- El motor de edición no destructiva está implementado en TypeScript (COPY, CUT, PASTE, etc.).
 
-## Limitaciones del modelo actual (Fase 3 → Fase 4)
+## Limitaciones verificadas en la implementación actual
 
-- Interfaz de usuario: aún en transición de Tkinter a React/TypeScript
-- Sin design system tokens definidos (colores, tipografía, espaciado)
-- Estados de UI: SIMULATOR, DISCONNECTED, CONNECTED, ERROR, UNSUPPORTED por definir visualmente
-- Diseño responsive: pending para desktop/tablet/mobile
-- Accesibilidad: labels, focus, contraste y objetivos táctiles por implementar
+- Track Mapping es simulado; la numeración y semántica de pistas virtuales no están verificadas contra el manual.
+- El estado de sincronía es visual y efímero; no hay protocolo, bloqueo real ni word clock.
+- El offset de sincronía es simulado y no se valida contra hardware.
+- El log de diagnóstico es en memoria; no se persiste ni se exporta.
+- External Machine, DSP, MIDI, GPI/GPO y Biphase no aplican al alcance 1+1 y están deshabilitados.
+- La configuración de sistema se persiste con el proyecto (formato 1.1.0); no hay almacenamiento independiente (localStorage).
+- No hay pruebas end-to-end para la Fase 12; la cobertura es unitaria y de componentes.
+- Las funciones marcadas UNVERIFIED en la matriz no se afirman como compatibles con hardware real.

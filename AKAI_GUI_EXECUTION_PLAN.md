@@ -4,7 +4,7 @@
 **Versión:** 2.0  
 **Fecha de actualización:** 28-12-2026  
 **Alcance:** 1 × Akai DD8 Plus + 1 × Akai DL1500  
-**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros), Fase 10 (Mezclador, medidores y grabación) y Fase 11 (Proyectos, discos y persistencia) completadas con estado `PASS`.
+**Estado general:** Fase 0, Fase 1, Fase 2, Fase 3 (Modelo de dominio), Fase 4 (Design system), Fase 5 (GRID), Fase 6 (Transporte), Fase 7 (Autolocator), Fase 8 (Edición no destructiva), Fase 9 (Libraries, grupos y macros), Fase 10 (Mezclador, medidores y grabación), Fase 11 (Proyectos, discos y persistencia) y Fase 12 (Sistema, sincronía visual y diagnóstico) completadas con estado `PASS`.
 **Regla de avance:** ninguna fase se inicia hasta que la anterior tenga estado `PASS`.
 
 > Este documento sustituye al plan v1.0 como guía operativa. Conserva su inventario funcional y sus principios, pero actualiza el punto de partida a partir de la revisión del ZIP `akai.zip`. Los estados describen únicamente lo que se ha podido comprobar en los archivos inspeccionados; no convierten tareas propuestas en trabajo terminado.
@@ -658,7 +658,7 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ## FASE 12 — Sistema, estado de sincronía y máquinas externas (solo visual)
 
-**Estado: PENDIENTE.**
+**Estado: PASS.** System Settings, track mapping simulado, estados visuales de sync (sin hardware), external machine/DSP deshabilitado y diagnóstico simulado implementados. Formato de proyecto 1.1.0 con migración 1.0.0, persistencia de systemSettings, validación de rangos, undo de acciones destructivas. Tests unitarios (9) y de componente (6). Checks typecheck, lint, format, test (148/148), build PASS. Gate 12 superado.
 
 ### Skills
 
@@ -672,12 +672,12 @@ Crear la estructura visual, navegación y componentes comunes antes de construir
 
 ### Tareas
 
-- [ ] System Settings y preferencias.
-- [ ] Track Mapping si está documentado para DD8 Plus.
-- [ ] Estados visuales de clock/timecode/sync sin conexión física.
-- [ ] External Machine y DSP solo si se documentan como aplicables.
-- [ ] Funciones opcionales deshabilitadas si no se confirma el hardware.
-- [ ] Diagnóstico y mensajes de error simulados.
+- [x] System Settings y preferencias.
+- [x] Track Mapping si está documentado para DD8 Plus.
+- [x] Estados visuales de clock/timecode/sync sin conexión física.
+- [x] External Machine y DSP solo si se documentan como aplicables.
+- [x] Funciones opcionales deshabilitadas si no se confirma el hardware.
+- [x] Diagnóstico y mensajes de error simulados.
 
 ### Pruebas obligatorias
 

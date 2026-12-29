@@ -5,6 +5,10 @@ import type {
   TransportState,
   MixerChannel,
   SystemSettings,
+  SyncStatus,
+  DiagnosticEvent,
+  DiagnosticLevel,
+  TrackMapping,
   AutolocatorMemory,
   ClipboardSlot,
   EditHistoryEntry,
@@ -17,6 +21,9 @@ import type {
   RecordingState,
   SerializedProject,
 } from '@/types';
+import { PROJECT_FORMAT_VERSION } from '@/types/serialization';
+import { DEFAULT_SYSTEM_SETTINGS, applySystemSetting } from '@/utils/systemSettings';
+import { hasDuplicateVirtualTrack, validateTrackMapping } from '@/utils/trackMapping';
 
 type ConnectionMode = 'SIMULATOR' | 'DISCONNECTED' | 'CONNECTED' | 'ERROR' | 'UNSUPPORTED';
 
@@ -38,20 +45,7 @@ const initialProject: Project = {
     subFrameMode: 'TENTH_FRAMES',
   },
   diskFormat: 'DD_PLUS',
-  systemSettings: {
-    sampleRate: 48000,
-    digitalSync: 'INTERNAL_CLOCK',
-    emphasis: false,
-    autoDigitalInput: false,
-    crossFadeTime: 0,
-    recordMonitor: 'RECORD_AND_STOP',
-    recordPunchMode: 'NORMAL',
-    jogResolution: 'NORMAL',
-    maxJogSpeed: 1,
-    maxSpoolSpeed: 1,
-    meterMode: 'NORMAL',
-    lcdContrast: 50,
-  },
+  systemSettings: DEFAULT_SYSTEM_SETTINGS,
 };
 
 const initialTransport: TransportState = {
@@ -69,20 +63,51 @@ const initialTransport: TransportState = {
   isLocked: false,
 };
 
-const initialSystem: SystemSettings = {
-  sampleRate: 48000,
-  digitalSync: 'INTERNAL_CLOCK',
-  emphasis: false,
-  autoDigitalInput: false,
-  crossFadeTime: 0,
-  recordMonitor: 'RECORD_AND_STOP',
-  recordPunchMode: 'NORMAL',
-  jogResolution: 'NORMAL',
-  maxJogSpeed: 1,
-  maxSpoolSpeed: 1,
-  meterMode: 'NORMAL',
-  lcdContrast: 50,
-};
+function createInitialSyncStatus(): SyncStatus {
+  return {
+    clockSource: 'INTERNAL_CLOCK',
+    wordClockConnected: false,
+    externalTimecodeConnected: false,
+    timecodeReceiveEnabled: true,
+    timecodeTransmitEnabled: false,
+    lockState: 'NO_LOCK',
+    offsetFrames: 0,
+    signalLoss: false,
+    flywheelState: 'STOPPED',
+    lastEvent: null,
+  };
+}
+
+function createInitialDiagnostics(): DiagnosticEvent[] {
+  return [
+    {
+      id: 'diag-0',
+      timestamp: new Date().toISOString(),
+      level: 'INFO',
+      source: 'SIMULATOR',
+      message: 'Simulador activo; sin comunicación física',
+      simulated: true,
+    },
+  ];
+}
+
+let diagnosticCounter = 0;
+
+function sourceConnected(status: SyncStatus): boolean {
+  switch (status.clockSource) {
+    case 'WORD_CLOCK':
+      return status.wordClockConnected;
+    case 'EXTERNAL_TIMECODE':
+      return status.externalTimecodeConnected;
+    default:
+      return false;
+  }
+}
+
+function deriveLockState(status: SyncStatus): SyncStatus['lockState'] {
+  if (!sourceConnected(status)) return 'NO_LOCK';
+  return status.lockState === 'LOCKED' ? 'LOCKED' : 'UNLOCKED';
+}
 
 export interface AppStore {
   mode: ConnectionMode;
@@ -92,6 +117,11 @@ export interface AppStore {
   mixer: MixerChannel[];
   autolocator: AutolocatorMemory[];
   system: SystemSettings;
+  trackMappings: TrackMapping[];
+  syncStatus: SyncStatus;
+  diagnostics: DiagnosticEvent[];
+  diagnosticsSnapshot: DiagnosticEvent[] | null;
+  systemSettingsBeforeReset: SystemSettings | null;
   clipboard: ClipboardSlot[];
   editHistory: EditHistoryEntry[];
   editSelection: EditSelection;
@@ -118,7 +148,30 @@ export interface AppStore {
   removeAutolocatorMemory: (id: number) => void;
   clearAutolocatorMemories: () => void;
   gotoAutolocatorMemory: (id: number) => void;
-  setSystemSetting: (key: keyof SystemSettings, value: string) => void;
+  setSystemSetting: (key: keyof SystemSettings, value: string | number | boolean) => void;
+  addTrackMapping: (mapping: TrackMapping) => void;
+  removeTrackMapping: (virtualTrack: number) => void;
+  resetTrackMappings: () => void;
+  setSyncClockSource: (clockSource: SyncStatus['clockSource']) => void;
+  setWordClockConnected: (connected: boolean) => void;
+  setExternalTimecodeConnected: (connected: boolean) => void;
+  setTimecodeReceiveEnabled: (enabled: boolean) => void;
+  setTimecodeTransmitEnabled: (enabled: boolean) => void;
+  setSyncLock: (locked: boolean) => void;
+  setSyncOffsetFrames: (frames: number) => void;
+  setSyncSignalLoss: (loss: boolean) => void;
+  setFlywheelState: (state: SyncStatus['flywheelState']) => void;
+  resync: () => void;
+  addDiagnostic: (
+    level: DiagnosticLevel,
+    source: string,
+    message: string,
+    simulated?: boolean
+  ) => void;
+  clearDiagnostics: () => void;
+  undoClearDiagnostics: () => void;
+  resetSystemSettings: () => void;
+  undoSystemSettingsReset: () => void;
   setClipboardSlot: (id: number, cue: ClipboardSlot['cue']) => void;
   clearClipboardSlot: (id: number) => void;
   clearAllClipboard: () => void;
@@ -156,7 +209,12 @@ export const useAppStore = create<AppStore>((set) => ({
   transport: initialTransport,
   mixer: [],
   autolocator: [],
-  system: initialSystem,
+  system: { ...DEFAULT_SYSTEM_SETTINGS },
+  trackMappings: [],
+  syncStatus: createInitialSyncStatus(),
+  diagnostics: createInitialDiagnostics(),
+  diagnosticsSnapshot: null,
+  systemSettingsBeforeReset: null,
   clipboard: Array.from({ length: 10 }, (_, i) => ({
     id: i + 1,
     cue: null,
@@ -194,6 +252,11 @@ export const useAppStore = create<AppStore>((set) => ({
       transport: initialTransport,
       projectPath: null,
       isDirty: true,
+      system: { ...DEFAULT_SYSTEM_SETTINGS },
+      trackMappings: [],
+      syncStatus: createInitialSyncStatus(),
+      diagnosticsSnapshot: null,
+      systemSettingsBeforeReset: null,
     }),
 
   updateTransport: (partial: Partial<TransportState>) =>
@@ -245,10 +308,209 @@ export const useAppStore = create<AppStore>((set) => ({
       };
     }),
 
-  setSystemSetting: (key: keyof SystemSettings, value: string) =>
+  setSystemSetting: (key, value) =>
+    set((state) => {
+      const nextSystem = applySystemSetting(state.system, key, value);
+      if (!nextSystem) return {};
+      return {
+        system: nextSystem,
+        project: state.project
+          ? {
+              ...state.project,
+              systemSettings: nextSystem,
+              updatedAt: new Date().toISOString(),
+            }
+          : state.project,
+        isDirty: Boolean(state.project),
+        systemSettingsBeforeReset: null,
+      };
+    }),
+
+  addTrackMapping: (mapping) =>
+    set((state) => {
+      if (
+        validateTrackMapping(mapping) ||
+        hasDuplicateVirtualTrack(state.trackMappings, mapping.virtualTrack)
+      ) {
+        return {};
+      }
+      return {
+        trackMappings: [...state.trackMappings, mapping],
+        isDirty: Boolean(state.project),
+      };
+    }),
+
+  removeTrackMapping: (virtualTrack) =>
     set((state) => ({
-      system: { ...state.system, [key]: value as SystemSettings[keyof SystemSettings] },
+      trackMappings: state.trackMappings.filter((m) => m.virtualTrack !== virtualTrack),
+      isDirty: Boolean(state.project),
     })),
+
+  resetTrackMappings: () =>
+    set((state) => ({
+      trackMappings: [],
+      isDirty: Boolean(state.project),
+    })),
+
+  setSyncClockSource: (clockSource) =>
+    set((state) => ({
+      syncStatus: {
+        ...state.syncStatus,
+        clockSource,
+        lockState: deriveLockState(state.syncStatus),
+      },
+    })),
+
+  setWordClockConnected: (connected) =>
+    set((state) => {
+      const current = state.syncStatus;
+      const clockSource = connected
+        ? 'WORD_CLOCK'
+        : current.clockSource === 'WORD_CLOCK'
+          ? 'INTERNAL_CLOCK'
+          : current.clockSource;
+      const next: SyncStatus = {
+        ...current,
+        wordClockConnected: connected,
+        clockSource,
+        lockState: deriveLockState({ ...current, wordClockConnected: connected, clockSource }),
+      };
+      return { syncStatus: next };
+    }),
+
+  setExternalTimecodeConnected: (connected) =>
+    set((state) => {
+      const current = state.syncStatus;
+      const clockSource = connected
+        ? 'EXTERNAL_TIMECODE'
+        : current.clockSource === 'EXTERNAL_TIMECODE'
+          ? 'INTERNAL_CLOCK'
+          : current.clockSource;
+      const next: SyncStatus = {
+        ...current,
+        externalTimecodeConnected: connected,
+        clockSource,
+        lockState: deriveLockState({
+          ...current,
+          externalTimecodeConnected: connected,
+          clockSource,
+        }),
+      };
+      return { syncStatus: next };
+    }),
+
+  setTimecodeReceiveEnabled: (enabled) =>
+    set((state) => ({
+      syncStatus: { ...state.syncStatus, timecodeReceiveEnabled: enabled },
+    })),
+
+  setTimecodeTransmitEnabled: (enabled) =>
+    set((state) => ({
+      syncStatus: { ...state.syncStatus, timecodeTransmitEnabled: enabled },
+    })),
+
+  setSyncLock: (locked) =>
+    set((state) => {
+      const current = state.syncStatus;
+      if (!sourceConnected(current)) {
+        return {
+          syncStatus: {
+            ...current,
+            lockState: 'NO_LOCK',
+            lastEvent: 'Sin fuente de sincronía externa',
+          },
+        };
+      }
+      return { syncStatus: { ...current, lockState: locked ? 'LOCKED' : 'UNLOCKED' } };
+    }),
+
+  setSyncOffsetFrames: (frames) =>
+    set((state) => {
+      if (!Number.isFinite(frames)) return {};
+      const offsetFrames = Math.round(Math.max(-900000, Math.min(900000, frames)));
+      return { syncStatus: { ...state.syncStatus, offsetFrames } };
+    }),
+
+  setSyncSignalLoss: (loss) =>
+    set((state) => ({ syncStatus: { ...state.syncStatus, signalLoss: loss } })),
+
+  setFlywheelState: (flywheelState) =>
+    set((state) => ({ syncStatus: { ...state.syncStatus, flywheelState } })),
+
+  resync: () =>
+    set((state) => {
+      const current = state.syncStatus;
+      return {
+        syncStatus: {
+          ...current,
+          signalLoss: false,
+          lockState: deriveLockState(current),
+          lastEvent: 'Resync simulado',
+        },
+      };
+    }),
+
+  addDiagnostic: (level, source, message, simulated = true) =>
+    set((state) => {
+      diagnosticCounter += 1;
+      const event: DiagnosticEvent = {
+        id: `diag-${diagnosticCounter}`,
+        timestamp: new Date().toISOString(),
+        level,
+        source,
+        message,
+        simulated,
+      };
+      return { diagnostics: [...state.diagnostics, event] };
+    }),
+
+  clearDiagnostics: () =>
+    set((state) => ({
+      diagnosticsSnapshot: state.diagnostics,
+      diagnostics: [],
+    })),
+
+  undoClearDiagnostics: () =>
+    set((state) =>
+      state.diagnosticsSnapshot
+        ? { diagnostics: state.diagnosticsSnapshot, diagnosticsSnapshot: null }
+        : {}
+    ),
+
+  resetSystemSettings: () =>
+    set((state) => {
+      const nextSystem = { ...DEFAULT_SYSTEM_SETTINGS };
+      return {
+        system: nextSystem,
+        project: state.project
+          ? {
+              ...state.project,
+              systemSettings: nextSystem,
+              updatedAt: new Date().toISOString(),
+            }
+          : state.project,
+        isDirty: Boolean(state.project),
+        systemSettingsBeforeReset: state.system,
+      };
+    }),
+
+  undoSystemSettingsReset: () =>
+    set((state) => {
+      if (!state.systemSettingsBeforeReset) return {};
+      const snapshot = state.systemSettingsBeforeReset;
+      return {
+        system: snapshot,
+        project: state.project
+          ? {
+              ...state.project,
+              systemSettings: snapshot,
+              updatedAt: new Date().toISOString(),
+            }
+          : state.project,
+        isDirty: Boolean(state.project),
+        systemSettingsBeforeReset: null,
+      };
+    }),
 
   setClipboardSlot: (id: number, cue: ClipboardSlot['cue']) =>
     set((state) => {
@@ -425,6 +687,12 @@ export const useAppStore = create<AppStore>((set) => ({
         inputSource: 'ANALOG',
       },
       meterLevels: {},
+      system: { ...DEFAULT_SYSTEM_SETTINGS },
+      trackMappings: [],
+      syncStatus: createInitialSyncStatus(),
+      diagnostics: createInitialDiagnostics(),
+      diagnosticsSnapshot: null,
+      systemSettingsBeforeReset: null,
     });
   },
 
@@ -465,8 +733,10 @@ export const useAppStore = create<AppStore>((set) => ({
 
   openProject: (serialized: SerializedProject) =>
     set((state) => {
+      const system = serialized.systemSettings;
       const project: Project = {
         ...serialized.project,
+        systemSettings: system,
         updatedAt: new Date().toISOString(),
       };
       const mixer: MixerChannel[] = project.tracks.map((t) => ({
@@ -489,11 +759,16 @@ export const useAppStore = create<AppStore>((set) => ({
       }));
       return {
         project,
+        system: { ...system },
+        trackMappings: serialized.trackMappings,
         mixer,
         autolocator,
         clipboard,
         projectPath: null,
         isDirty: false,
+        syncStatus: createInitialSyncStatus(),
+        diagnosticsSnapshot: null,
+        systemSettingsBeforeReset: null,
         recording: {
           ...state.recording,
           isRecording: false,
@@ -507,9 +782,14 @@ export const useAppStore = create<AppStore>((set) => ({
   saveProject: () => {
     const state = useAppStore.getState();
     if (!state.project) return null;
+    const project = {
+      ...state.project,
+      systemSettings: state.system,
+      updatedAt: new Date().toISOString(),
+    };
     const serialized: SerializedProject = {
-      version: '1.0.0',
-      project: state.project,
+      version: PROJECT_FORMAT_VERSION,
+      project,
       systemSettings: state.system,
       locatorMemories: state.autolocator.map((m) => ({
         id: m.id,
@@ -521,8 +801,9 @@ export const useAppStore = create<AppStore>((set) => ({
         sourceTrack: s.sourceTrack,
       })),
       editHistory: state.editHistory,
+      trackMappings: state.trackMappings,
     };
-    set({ isDirty: false, projectPath: state.projectPath ?? 'project.json' });
+    set({ project, isDirty: false, projectPath: state.projectPath ?? 'project.json' });
     return serialized;
   },
 
@@ -547,6 +828,11 @@ export const useAppStore = create<AppStore>((set) => ({
         inputSource: 'ANALOG',
       },
       meterLevels: {},
+      system: { ...DEFAULT_SYSTEM_SETTINGS },
+      trackMappings: [],
+      syncStatus: createInitialSyncStatus(),
+      diagnosticsSnapshot: null,
+      systemSettingsBeforeReset: null,
     })),
 
   setProjectName: (name: string) =>

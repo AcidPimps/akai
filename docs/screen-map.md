@@ -4,24 +4,24 @@ Navigation map for the Akai control GUI.
 
 ## Top-level areas
 
-| Área | Estado | Evidencia | Notas |
-|------|--------|-----------|-------|
-| Grid | UNVERIFIED | Sin página de manual verificada | Pantalla principal con regla temporal, 8 pistas, cues |
-| Transport | UNVERIFIED | Sin página de manual verificada | PLAY, STOP, RECORD, REWIND, FF, JOG, SHUTTLE |
-| Autolocator | UNVERIFIED | Sin página de manual verificada | Memorias 00-99, STORE, GOTO, IN, OUT, MARK |
-| Editing | UNVERIFIED | Sin página de manual verificada | COPY, CUT, ERASE, PASTE, OVERLAY, INSERT, SPLIT, TRIM, UNDO, REDO |
-| Clipboard | UNVERIFIED | Sin página de manual verificada | 10 slots, Copy/Cut/Paste/Clear |
-| Library | UNVERIFIED | Sin página de manual verificada | Crear/abrir/cerrar, navegar clips |
-| Mixer | UNVERIFIED | Sin página de manual verificada | Fader, pan, asignaciones, medidores |
-| Recording | UNVERIFIED | Sin página de manual verificada | Selección de pista, armado, entrada, modos |
-| Projects | UNVERIFIED | Sin página de manual verificada | New, Load, Save, Save As, info, recientes |
-| Disks | UNVERIFIED | Sin página de manual verificada | Disk Setup, Directory, SCSI ID, info unidad |
-| Import/Export | UNVERIFIED | Sin página de manual verificada | Project, OMF, EDL, Export Project, Export Akai |
-| System | UNVERIFIED | Sin página de manual verificada | System Settings, preferencias |
-| Sync Status | UNVERIFIED | Sin página de manual verificada | Estados visuales de clock/timecode/sync (sin hardware) |
-| External Machines | NOT_APPLICABLE | No aplica a alcance 1+1 | External Machine y DSP sin hardware físico |
-| Diagnostics | UNVERIFIED | Sin página de manual verificada | Diagnóstico y mensajes de error simulados |
-| Macros | UNVERIFIED | Sin página de manual verificada | Macros configurables, sin comandos físicos |
+| Área | Evidencia | Implementación | Notas |
+|------|-----------|----------------|-------|
+| Grid | UNVERIFIED | SIMULATED | Pantalla principal con regla temporal, 8 pistas, cues |
+| Transport | UNVERIFIED | SIMULATED | PLAY, STOP, RECORD, REWIND, FF, JOG, SHUTTLE |
+| Autolocator | UNVERIFIED | SIMULATED | Memorias 00-99, STORE, GOTO, IN, OUT, MARK |
+| Editing | UNVERIFIED | SIMULATED | COPY, CUT, ERASE, PASTE, OVERLAY, INSERT, SPLIT, TRIM, UNDO, REDO |
+| Clipboard | UNVERIFIED | SIMULATED | 10 slots, Copy/Cut/Paste/Clear |
+| Library | UNVERIFIED | SIMULATED | Crear/abrir/cerrar, navegar clips |
+| Mixer | UNVERIFIED | SIMULATED | Fader, pan, asignaciones, medidores |
+| Recording | UNVERIFIED | SIMULATED | Selección de pista, armado, entrada, modos |
+| Projects | UNVERIFIED | SIMULATED | New, Load, Save, Save As, info, recientes |
+| Disks | UNVERIFIED | NOT_STARTED | Disk Setup, Directory, SCSI ID, info unidad |
+| Import/Export | UNVERIFIED | NOT_STARTED | Project, OMF, EDL, Export Project, Export Akai |
+| System | UNVERIFIED | SIMULATED | System Settings, preferencias (Fase 12) |
+| Sync Status | UNVERIFIED | SIMULATED | Estados visuales de clock/timecode/sync (sin hardware) (Fase 12) |
+| External Machines | NOT_APPLICABLE | NOT_APPLICABLE | External Machine y DSP sin hardware físico (Fase 12) |
+| Diagnostics | UNVERIFIED | SIMULATED | Diagnóstico y mensajes de error simulados (Fase 12) |
+| Macros | UNVERIFIED | SIMULATED | Macros configurables, sin comandos físicos |
 
 ## Navigation rules
 
@@ -39,3 +39,4 @@ Navigation map for the Akai control GUI.
 | `PARTIAL` | Función parcialmente documentada, requiere verificación completa |
 | `UNVERIFIED` | Función sin verificación documental; aparece deshabilitada o con advertencia |
 | `NOT_APPLICABLE` | Función no aplicable al alcance DD8 Plus + DL1500; oculta o deshabilitada |
+| `SIMULATED` | Función implementada en simulador; marcada como no verificada contra hardware |

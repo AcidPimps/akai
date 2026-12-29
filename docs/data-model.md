@@ -353,6 +353,42 @@ Preajuste de grupo de pistas.
 | name | string | Nombre del grupo |
 | trackIds | string[] | IDs de pistas incluidas |
 
+### 2.24 SyncStatus
+
+Estado visual de sincronía (sin hardware).
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| clockSource | SyncClockSource | Fuente de sincronía seleccionada |
+| wordClockConnected | boolean | Word clock simulado conectado |
+| externalTimecodeConnected | boolean | Timecode externo simulado conectado |
+| timecodeReceiveEnabled | boolean | Recepción de timecode activada |
+| timecodeTransmitEnabled | boolean | Transmisión de timecode activada |
+| lockState | SyncLockState | LOCKED, UNLOCKED, NO_LOCK |
+| offsetFrames | number | Desfase simulado en frames |
+| signalLoss | boolean | Pérdida de señal simulada |
+| flywheelState | FlywheelState | STOPPED, SPINNING, UNKNOWN |
+| lastEvent | string \| null | Último evento de sincronía |
+
+**SyncClockSource:** `INTERNAL_CLOCK` | `WORD_CLOCK` | `EXTERNAL_TIMECODE` | `DIGITAL_INPUT`  
+**SyncLockState:** `LOCKED` | `UNLOCKED` | `NO_LOCK`  
+**FlywheelState:** `STOPPED` | `SPINNING` | `UNKNOWN`
+
+### 2.25 DiagnosticEvent
+
+Evento simulado del diagnóstico.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id | string | Identificador único |
+| timestamp | string | Fecha/hora (ISO 8601) |
+| level | DiagnosticLevel | INFO, WARN, ERROR |
+| source | string | Origen del evento |
+| message | string | Mensaje |
+| simulated | boolean | Siempre true en modo simulador |
+
+**DiagnosticLevel:** `INFO` | `WARN` | `ERROR`
+
 ---
 
 ## 3. Errores de dominio
@@ -380,16 +416,18 @@ Los proyectos se serializan en JSON con versionado.
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| version | string | Versión del formato (ej. "1.0.0") |
+| version | string | Versión del formato (ej. "1.1.0") |
 | project | Project | Datos del proyecto |
 | systemSettings | SystemSettings | Configuración del sistema |
 | locatorMemories | LocatorMemory[] | Memorias de autolocator |
 | clipboardSlots | ClipboardSlot[] | Slots de portapapeles |
 | editHistory | EditHistoryEntry[] | Historial de edición |
+| trackMappings | TrackMapping[] | Mapeos de pistas virtuales a físicas |
 
 ### 4.2 Compatibilidad de versión
 
-- La versión 1.0.0 es la inicial
+- La versión 1.1.0 es la actual
+- La versión 1.0.0 se migra automáticamente a 1.1.0 al deserializar (trackMappings vacío)
 - Las versiones futuras deben ser retrocompatibles
 - Los campos desconocidos se ignoran en la deserialización
 - Los campos faltantes usan valores por defecto

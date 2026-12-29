@@ -84,7 +84,7 @@ describe('Project store', () => {
     const serialized = saveProject();
     expect(serialized).not.toBeNull();
     expect(serialized?.project.name).toBe('SaveTest');
-    expect(serialized?.version).toBe('1.0.0');
+    expect(serialized?.version).toBe('1.1.0');
     expect(useAppStore.getState().isDirty).toBe(false);
   });
 

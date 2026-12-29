@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- Fase 10: Mezclador, medidores y grabación simulada (channel strips con fader/pan/mute/solo/armado, asignación salida A/B/AB, RecordingState, meterLevels simulados)
+- Fase 12: Sistema, sincronía visual y diagnóstico simulado (SystemPanel con settings, track mapping, sync status, external machine N/A, diagnósticos; store con syncStatus, diagnostics, trackMappings, reset/undo; persistencia de systemSettings y formato 1.1.0 con migración 1.0.0)
+- Store: SyncStatus, DiagnosticEvent, TrackMapping; acciones setSync*, addDiagnostic, clearDiagnostics/undo, resetSystemSettings/undo, addTrackMapping/removeTrackMapping/resetTrackMappings
+- Componentes: SystemPanel, SystemSettingsForm, TrackMappingPanel, SyncStatusPanel, ExternalMachinePanel, DiagnosticsPanel integrados en App.tsx
+- Validación: applySystemSetting (rangos/clamps), validateTrackMapping/validateTrackMappings
+- Tests: 148 (unit + component), todos los checks PASS
+- Todos los checks: typecheck, lint, format, test (148/148), build PASS
 - Store: RecordingState (isRecording, isArmed, armedTracks, recordMode, punchMode, inputSource), meterLevels, acciones setRecordingState/armTrack/disarmTrack/setMeterLevel
 - Componente Mixer integrado en App.tsx con estilos CSS
 - Corrección: armedTracks de number[] a string[] en RecordingState
@@ -35,6 +40,11 @@
 - Fase 4: Design system y shell de la aplicación. **PENDIENTE** — tokens de diseño, layout, componentes reutilizables.
 
 ## Versionado
+
+### v0.3.0 — 29-12-2026
+
+- Fase 12: Sistema, sincronía visual y diagnóstico simulado (SystemPanel, settings, track mapping, sync status, diagnostics, external N/A)
+- Formato de proyecto 1.1.0 con migración 1.0.0
 
 ### v0.2.0 — 28-12-2026
 

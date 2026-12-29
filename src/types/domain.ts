@@ -277,7 +277,45 @@ export interface DeviceStatus {
 }
 
 /* ============================================================================
-   2.21 Macro
+   2.21 SyncStatus (estado visual de sincronía, sin hardware)
+   ============================================================================ */
+
+export type SyncClockSource =
+  'INTERNAL_CLOCK' | 'WORD_CLOCK' | 'EXTERNAL_TIMECODE' | 'DIGITAL_INPUT';
+
+export type SyncLockState = 'LOCKED' | 'UNLOCKED' | 'NO_LOCK';
+export type FlywheelState = 'STOPPED' | 'SPINNING' | 'UNKNOWN';
+
+export interface SyncStatus {
+  clockSource: SyncClockSource;
+  wordClockConnected: boolean;
+  externalTimecodeConnected: boolean;
+  timecodeReceiveEnabled: boolean;
+  timecodeTransmitEnabled: boolean;
+  lockState: SyncLockState;
+  offsetFrames: number;
+  signalLoss: boolean;
+  flywheelState: FlywheelState;
+  lastEvent: string | null;
+}
+
+/* ============================================================================
+   2.22 DiagnosticEvent (eventos simulados del diagnóstico)
+   ============================================================================ */
+
+export type DiagnosticLevel = 'INFO' | 'WARN' | 'ERROR';
+
+export interface DiagnosticEvent {
+  id: string;
+  timestamp: string;
+  level: DiagnosticLevel;
+  source: string;
+  message: string;
+  simulated: boolean;
+}
+
+/* ============================================================================
+   2.23 Macro
    ============================================================================ */
 
 export type MacroCommandType =
@@ -315,7 +353,7 @@ export interface Macro {
 }
 
 /* ============================================================================
-   2.22 GroupPreset
+   2.24 GroupPreset
    ============================================================================ */
 
 export interface GroupPreset {
@@ -325,14 +363,15 @@ export interface GroupPreset {
 }
 
 /* ============================================================================
-   2.23 SerializedProject (para persistencia)
+   2.25 SerializedProject (para persistencia)
    ============================================================================ */
 
 export interface SerializedProject {
-  version: string; // "1.0.0"
+  version: string; // "1.1.0"
   project: Project;
   systemSettings: SystemSettings;
   locatorMemories: LocatorMemory[];
   clipboardSlots: ClipboardSlot[];
   editHistory: EditHistoryEntry[];
+  trackMappings: TrackMapping[];
 }

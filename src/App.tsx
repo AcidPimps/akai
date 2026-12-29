@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { Header } from '@/components/Header';
+import { SystemPanel } from '@/components/SystemPanel';
 import { Grid } from '@/components/Grid';
 import { Transport } from '@/components/Transport';
 import { Editor } from '@/components/Editor';
@@ -14,6 +16,7 @@ import { ModeSelector } from '@/components/ModeSelector';
 import { Badge } from '@/components/ui';
 
 export default function App() {
+  const [systemView, setSystemView] = useState(false);
   const { mode, setMode, connectionStatus, project, transport } = useAppStore((state) => ({
     mode: state.mode,
     setMode: state.setMode,
@@ -27,6 +30,14 @@ export default function App() {
       <Header connectionStatus={connectionStatus} />
       <div className="app-body">
         <aside className="sidebar">
+          <button
+            type="button"
+            className={`btn-akai system-nav ${systemView ? 'active' : ''}`}
+            onClick={() => setSystemView((value) => !value)}
+            aria-pressed={systemView}
+          >
+            {systemView ? 'Volver al GRID' : 'Sistema / Configuración'}
+          </button>
           <ModeSelector currentMode={mode} onSetMode={setMode} />
           <ProjectManager />
           <Autolocator />
@@ -35,11 +46,17 @@ export default function App() {
           <Dl1500Panel />
         </aside>
         <main className="main">
-          <Grid />
-          <Transport />
-          <Editor />
-          <Macros />
-          <Mixer />
+          {systemView ? (
+            <SystemPanel onBack={() => setSystemView(false)} />
+          ) : (
+            <>
+              <Grid />
+              <Transport />
+              <Editor />
+              <Macros />
+              <Mixer />
+            </>
+          )}
         </main>
       </div>
       <footer className="status-bar">

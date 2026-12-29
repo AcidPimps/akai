@@ -2,7 +2,8 @@
  * Serialización y versionado de proyectos para el simulador Akai DD8 Plus.
  *
  * Formato: JSON con versionado explícito.
- * Versión actual: 1.0.0
+ * Versión actual: 1.1.0
+ * Las versiones 1.0.0 se migran a 1.1.0 al deserializar.
  *
  * Reglas:
  * - Las versiones futuras deben ser retrocompatibles.
@@ -14,21 +15,48 @@
 
 import type { SerializedProject } from './domain';
 import type { TimePosition } from './timecode';
+import { DEFAULT_SYSTEM_SETTINGS } from '@/utils/systemSettings';
 
 export type { SerializedProject };
 
-export const PROJECT_FORMAT_VERSION = '1.0.0';
+export const PROJECT_FORMAT_VERSION = '1.1.0';
+const LEGACY_PROJECT_FORMAT_VERSION = '1.0.0';
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object';
+}
+
+export function normalizeSerializedProject(data: unknown): SerializedProject {
+  if (!isRecord(data)) {
+    throw new Error('Invalid serialization: expected an object');
+  }
+
+  const version = data['version'];
+  if (typeof version !== 'string') {
+    throw new Error('Invalid serialization: missing or invalid "version" field');
+  }
+
+  const normalized: Record<string, unknown> = { ...data };
+  if (version === LEGACY_PROJECT_FORMAT_VERSION) {
+    normalized['version'] = PROJECT_FORMAT_VERSION;
+  }
+  if (!Array.isArray(normalized['trackMappings'])) {
+    normalized['trackMappings'] = [];
+  }
+
+  return normalized as unknown as SerializedProject;
+}
 
 /**
  * Valida que un objeto serializado tenga la estructura esperada.
  * Lanza InvalidSerializationError si no es válido.
  */
 export function validateSerializedProject(data: unknown): asserts data is SerializedProject {
-  if (!data || typeof data !== 'object') {
+  if (!isRecord(data)) {
     throw new Error('Invalid serialization: expected an object');
   }
 
-  const obj = data as Record<string, unknown>;
+  const obj = data;
 
   if (typeof obj['version'] !== 'string') {
     throw new Error('Invalid serialization: missing or invalid "version" field');
@@ -53,7 +81,29 @@ export function validateSerializedProject(data: unknown): asserts data is Serial
     throw new Error('Invalid serialization: project.tracks must be an array');
   }
 
-  // Validar version
+  const trackMappings = obj['trackMappings'];
+  if (!Array.isArray(trackMappings)) {
+    throw new Error('Invalid serialization: trackMappings must be an array');
+  }
+  for (const mapping of trackMappings) {
+    if (!isRecord(mapping)) {
+      throw new Error('Invalid serialization: each trackMapping must be an object');
+    }
+    const { virtualTrack, physicalTrack } = mapping;
+    if (
+      typeof virtualTrack !== 'number' ||
+      !Number.isInteger(virtualTrack) ||
+      virtualTrack < 1 ||
+      virtualTrack > 99 ||
+      typeof physicalTrack !== 'number' ||
+      !Number.isInteger(physicalTrack) ||
+      physicalTrack < 1 ||
+      physicalTrack > 8
+    ) {
+      throw new Error('Invalid serialization: invalid trackMapping entry');
+    }
+  }
+
   if (obj['version'] !== PROJECT_FORMAT_VERSION) {
     throw new Error(
       `Unsupported project format version: ${obj['version']}. Expected ${PROJECT_FORMAT_VERSION}.`
@@ -80,8 +130,9 @@ export function deserializeProject(json: string): SerializedProject {
     throw new Error(`Invalid serialization: failed to parse JSON: ${(e as Error).message}`);
   }
 
-  validateSerializedProject(parsed);
-  return parsed;
+  const normalized = normalizeSerializedProject(parsed);
+  validateSerializedProject(normalized);
+  return normalized;
 }
 
 /**
@@ -102,38 +153,13 @@ export function createEmptySerializedProject(): SerializedProject {
         subFrameMode: 'TENTH_FRAMES',
       },
       diskFormat: 'DD_PLUS',
-      systemSettings: {
-        sampleRate: 48000,
-        digitalSync: 'INTERNAL_CLOCK',
-        emphasis: false,
-        autoDigitalInput: false,
-        crossFadeTime: 0,
-        recordMonitor: 'RECORD_AND_STOP',
-        recordPunchMode: 'NORMAL',
-        jogResolution: 'NORMAL',
-        maxJogSpeed: 1,
-        maxSpoolSpeed: 1,
-        meterMode: 'NORMAL',
-        lcdContrast: 50,
-      },
+      systemSettings: DEFAULT_SYSTEM_SETTINGS,
     },
-    systemSettings: {
-      sampleRate: 48000,
-      digitalSync: 'INTERNAL_CLOCK',
-      emphasis: false,
-      autoDigitalInput: false,
-      crossFadeTime: 0,
-      recordMonitor: 'RECORD_AND_STOP',
-      recordPunchMode: 'NORMAL',
-      jogResolution: 'NORMAL',
-      maxJogSpeed: 1,
-      maxSpoolSpeed: 1,
-      meterMode: 'NORMAL',
-      lcdContrast: 50,
-    },
+    systemSettings: DEFAULT_SYSTEM_SETTINGS,
     locatorMemories: [],
     clipboardSlots: [],
     editHistory: [],
+    trackMappings: [],
   };
 }
 

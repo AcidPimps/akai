@@ -1187,6 +1187,8 @@ señaladas.
 
 ### Fase 9 --- Sistema, sincronía visual y máquinas externas
 
+**Estado: PASS (completada en Fase 12 del plan v2.0 — AKAI_GUI_EXECUTION_PLAN.md, 29-12-2026)**
+
 Tareas: 1. Árbol de System Settings. 2. Track Mapping. 3. Save/Load
 Settings. 4. Clock/Timecode/Word Clock status. 5. External Machine. 6.
 DSP. 7. MIDI. 8. Biphase y GPI/GPO solo si se documentan. 9. Gestión de
@@ -1195,6 +1197,11 @@ opciones. 10. Ayuda contextual.
 Pruebas: - Configuración válida/inválida. - persistencia. - funciones
 opcionales deshabilitadas. - estados desconectados. - errores de
 comunicación simulados.
+
+**Tareas completadas (Fase 12 del plan v2.0):** 1-10 implementadas en
+simulación (SystemPanel, SystemSettingsForm, TrackMappingPanel,
+SyncStatusPanel, ExternalMachinePanel, DiagnosticsPanel); sin sincronización
+real.
 
 **Gate:** todas las pantallas previstas están representadas; no se
 ejecuta sincronización real.
